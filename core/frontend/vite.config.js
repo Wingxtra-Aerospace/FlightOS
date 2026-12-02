@@ -6,7 +6,8 @@ import { sentryVitePlugin } from "@sentry/vite-plugin";
 import { VitePWA } from 'vite-plugin-pwa'
 import viteCompression from 'vite-plugin-compression'
 import wasm from "vite-plugin-wasm"
-const { name } = require('./package.json')
+// Product name shown in the browser tab (FlightOS branding)
+const name = 'FlightOS'
 
 process.env.PROJECT_NAME = name
 process.env.VITE_BUILD_DATE = new Date().toLocaleString()

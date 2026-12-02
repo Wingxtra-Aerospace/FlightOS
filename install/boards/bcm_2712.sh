@@ -5,7 +5,7 @@ set -e
 echo "Configuring BCM2712 board (Raspberry Pi 5).."
 
 VERSION="${VERSION:-master}"
-GITHUB_REPOSITORY=${GITHUB_REPOSITORY:-bluerobotics/BlueOS}
+GITHUB_REPOSITORY=${GITHUB_REPOSITORY:-Wingxtra-Aerospace/FlightOS}
 REMOTE="${REMOTE:-https://raw.githubusercontent.com/${GITHUB_REPOSITORY}}"
 ROOT="$REMOTE/$VERSION"
 # Bookworm moved the boot partition to /boot/firmware and left a plain text stub at /boot that

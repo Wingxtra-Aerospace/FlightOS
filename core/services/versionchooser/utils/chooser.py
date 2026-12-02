@@ -140,7 +140,7 @@ class VersionChooser:
         Pulls the image from dockerhub, streaming the output as a StreamResponse
 
         Args:
-            repository (str): name of the image, such as bluerobotics/blueos-core
+            repository (str): name of the image, such as wingxtra/blueos-core
             tag (str): image tag
 
         Returns:
@@ -176,7 +176,7 @@ class VersionChooser:
             str: The factory version tag, or empty string if not found
         """
         try:
-            factory_details = await self.client.images.inspect("bluerobotics/blueos-core:factory")
+            factory_details = await self.client.images.inspect("wingxtra/blueos-core:factory")
             env_info = factory_details["Config"]["Env"]
 
             for info in env_info:
@@ -233,7 +233,7 @@ class VersionChooser:
         except Exception as error:
             logger.critical(f"Warning: {type(error)}: {error}")
 
-        new_image_name = f"bluerobotics/blueos-bootstrap:{tag}"
+        new_image_name = f"wingxtra/blueos-bootstrap:{tag}"
 
         image_check = await self.is_valid_version(new_image_name)
         if not image_check[0]:
@@ -455,7 +455,7 @@ class VersionChooser:
         """Returns versions available locally and in the remote
 
         Args:
-            repository (str): repository name (such as bluerobotics/blueos-core)
+            repository (str): repository name (such as wingxtra/blueos-core)
             tag (str): tag (such as "master" or "latest")
 
         Returns:

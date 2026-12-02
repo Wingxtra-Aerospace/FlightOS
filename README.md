@@ -1,3 +1,26 @@
+# FlightOS
+
+FlightOS is Wingxtra Aerospace's onboard-computer platform, built on [BlueOS](https://github.com/bluerobotics/BlueOS)
+(AGPL-3.0). FlightOS handles the vehicle housekeeping (flight-controller link, MAVLink routing, network, video,
+updates); Wingxtra applications such as DroneEngage, precision landing, telemetry and Aeryv run as extensions.
+
+| Setting | Value |
+|---|---|
+| System images | Docker Hub `wingxtra/blueos-core`, `wingxtra/blueos-bootstrap` |
+| Extension store | [`Wingxtra-Aerospace/FlightOS-Extensions`](https://github.com/Wingxtra-Aerospace/FlightOS-Extensions) `manifest.json` (Blue Robotics' store is kept as a second source) |
+| CI secrets | `DOCKER_USERNAME`, `DOCKER_PASSWORD` (Docker Hub access token) |
+| CI variable | `DOCKER_NAMESPACE` (optional, defaults to `wingxtra`) |
+
+Install on a Raspberry Pi 4B or newer (64-bit Raspberry Pi OS Lite) once images are published:
+
+```bash
+sudo su -c 'curl -fsSL https://raw.githubusercontent.com/Wingxtra-Aerospace/FlightOS/master/install/install.sh | bash'
+```
+
+The rest of this README is the upstream BlueOS documentation.
+
+---
+
 # BlueOS
 
 [![Test, Build and Deploy Images](https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml/badge.svg)](https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml)

@@ -34,7 +34,7 @@
       <image-picker
         size="35px"
         directory="/userdata/images/logo"
-        :default-image="require('@/assets/img/blue-robotics-logo.svg')"
+        :default-image="require('@/assets/img/flightos-mark.svg')"
         :image="logo_image"
         @image-selected="save_logo"
       />

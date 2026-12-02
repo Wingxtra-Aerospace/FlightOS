@@ -203,7 +203,7 @@
           </div>
           <br>
           <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-          <span v-html="t`You can download BlueOS versions (\`BlueOS-core-docker-image\` files) directly from the Assets in <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the &quot;Manual Upload&quot; section below.`" />
+          <span v-html="t`You can download BlueOS versions (\`BlueOS-core-docker-image\` files) directly from the Assets in <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the &quot;Manual Upload&quot; section below.`" />
         </v-alert>
         <spinning-logo
           v-if="loading_images"
@@ -254,7 +254,7 @@
           </v-tooltip>
         </h2>
         <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-        <span v-html="t`Use this to upload a .tar docker image. These can be downloaded from the BlueOS <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>.`" />
+        <span v-html="t`Use this to upload a .tar docker image. These can be downloaded from the BlueOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>.`" />
         <v-file-input
           v-if="!disable_upload_controls"
           id="file"
@@ -373,7 +373,7 @@ export default Vue.extend({
     WarningDialog,
   },
   data() {
-    const default_repository = 'bluerobotics/blueos-core'
+    const default_repository = 'wingxtra/blueos-core'
     return {
       settings,
       bootstrap_version: undefined as (undefined | string),

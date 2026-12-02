@@ -48,8 +48,8 @@ export function convertGitDescribeToTag(git_describe: string): string | undefine
  * @param interval - Time in milliseconds to wait after the previous request is done
 * */
 export function convertGitDescribeToUrl(git_describe: string): string {
-  const user = 'bluerobotics'
-  const repository = 'BlueOS'
+  const user = 'Wingxtra-Aerospace'
+  const repository = 'FlightOS'
   const project_url = `https://github.com/${user}/${repository}`
 
   // Local development version, pointing to root page

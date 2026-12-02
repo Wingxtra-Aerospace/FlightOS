@@ -5,7 +5,7 @@
 # prompt on the host. Run once on the machine host (not inside docker):
 #   sudo bash setup-bluetooth-console.sh
 # or:
-#   curl -fsSL https://raw.githubusercontent.com/bluerobotics/BlueOS/master/install/bluetooth/setup-bluetooth-console.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/Wingxtra-Aerospace/FlightOS/master/install/bluetooth/setup-bluetooth-console.sh | sudo bash
 set -e
 
 [[ $EUID != 0 ]] && echo "Run as root." && exit 1

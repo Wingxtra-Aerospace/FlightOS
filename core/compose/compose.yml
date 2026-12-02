@@ -1,7 +1,7 @@
 version: '3.7'
 services:
   blueos-core:
-    image: bluerobotics/blueos-core:master
+    image: wingxtra/blueos-core:master
     container_name: blueos-core
     privileged: true
     # This can be used as an alternative to ports binding

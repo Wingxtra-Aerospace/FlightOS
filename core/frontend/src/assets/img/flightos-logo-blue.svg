@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FlightOS placeholder wordmark (blue). Replace with the final Wingxtra artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 150" width="490" height="150">
+  <g transform="translate(10 15) scale(1.2)">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#2699D0" stroke-width="8"/>
+    <path fill="#2699D0" d="M50 18 c3 0 5 4 5 9 v14 l25 12 v7 l-25 -6 v14 l8 6 v6 l-13 -4 l-13 4 v-6 l8 -6 v-14 l-25 6 v-7 l25 -12 v-14 c0 -5 2 -9 5 -9 z"/>
+  </g>
+  <text x="145" y="98" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#1B2A3A">Flight<tspan fill="#2699D0" font-weight="400">OS</tspan></text>
+</svg>

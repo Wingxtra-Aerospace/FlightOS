@@ -11,8 +11,8 @@ import back_axios from '@/utils/api'
 import { fetchWithVehicleFallback } from '@/utils/helper_functions'
 
 const API_URL = '/version-chooser/v1.0'
-const DEFAULT_REMOTE_IMAGE = 'bluerobotics/blueos-core'
-const RELEASES_API_URL = 'https://api.github.com/repos/bluerobotics/BlueOS/releases'
+const DEFAULT_REMOTE_IMAGE = 'wingxtra/blueos-core'
+const RELEASES_API_URL = 'https://api.github.com/repos/Wingxtra-Aerospace/FlightOS/releases'
 // GitHub's own render keeps the notes identical to the release page, pull request links included
 const RELEASE_NOTES_MEDIA_TYPE = 'application/vnd.github.html+json'
 const DOCS_URL = 'https://blueos.cloud/docs'

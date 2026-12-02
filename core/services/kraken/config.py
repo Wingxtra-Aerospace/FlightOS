@@ -6,6 +6,11 @@ SERVICE_NAME = "kraken"
 
 DEFAULT_MANIFESTS = [
     {
+        "identifier": "wingxtra-production",
+        "name": "FlightOS Extensions (Wingxtra)",
+        "url": "https://raw.githubusercontent.com/Wingxtra-Aerospace/FlightOS-Extensions/main/manifest.json",
+    },
+    {
         "identifier": "bluerobotics-production",
         "name": "BlueOS Extensions Repository",
         "url": "https://bluerobotics.github.io/BlueOS-Extensions-Repository/manifest.json",

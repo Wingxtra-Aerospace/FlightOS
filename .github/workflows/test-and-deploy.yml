@@ -2,6 +2,8 @@ name: Test, Build and Deploy Images
 
 env:
   DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+  # Docker Hub namespace the images are published under (repo variable, defaults to wingxtra)
+  DOCKER_NAMESPACE: ${{ vars.DOCKER_NAMESPACE }}
 
 on:
     workflow_dispatch:
@@ -104,8 +106,8 @@ jobs:
         run: |
           # Deploy image with the name of the branch, if the build is a git tag, replace tag with the tag name.
           # If git tag matches semver, append latest tag to the push.
-          DOCKER_IMAGE=${DOCKER_USERNAME:-bluerobotics}/${{ matrix.project }}-${{ matrix.docker }}
-          CACHE_IMAGE=${DOCKER_USERNAME:-bluerobotics}/${{ matrix.project }}-buildcache:${{ matrix.docker }}-master
+          DOCKER_IMAGE=${DOCKER_NAMESPACE:-wingxtra}/${{ matrix.project }}-${{ matrix.docker }}
+          CACHE_IMAGE=${DOCKER_NAMESPACE:-wingxtra}/${{ matrix.project }}-buildcache:${{ matrix.docker }}-master
           VERSION=${GITHUB_REF##*/}
 
           if [[ $GITHUB_REF == refs/tags/* ]]; then
@@ -216,7 +218,7 @@ jobs:
       - name: Create image artifact
         if: success()
         run: |
-          DOCKER_IMAGE=${DOCKER_USERNAME:-bluerobotics}/${{ matrix.project }}-${{ matrix.docker }}
+          DOCKER_IMAGE=${DOCKER_NAMESPACE:-wingxtra}/${{ matrix.project }}-${{ matrix.docker }}
           GIT_HASH_SHORT=$(git rev-parse --short "$GITHUB_SHA")
           docker buildx build \
             ${{ steps.prepare.outputs.buildx_args }} \
@@ -234,7 +236,7 @@ jobs:
       - name: Create image artifact
         if: success()
         run: |
-          DOCKER_IMAGE=${DOCKER_USERNAME:-bluerobotics}/${{ matrix.project }}-${{ matrix.docker }}
+          DOCKER_IMAGE=${DOCKER_NAMESPACE:-wingxtra}/${{ matrix.project }}-${{ matrix.docker }}
           GIT_HASH_SHORT=$(git rev-parse --short "$GITHUB_SHA")
           docker buildx build \
             ${{ steps.prepare.outputs.buildx_args }} \
@@ -252,7 +254,7 @@ jobs:
       - name: Create image artifact
         if: success() && matrix.docker == 'core'
         run: |
-          DOCKER_IMAGE=${DOCKER_USERNAME:-bluerobotics}/${{ matrix.project }}-${{ matrix.docker }}
+          DOCKER_IMAGE=${DOCKER_NAMESPACE:-wingxtra}/${{ matrix.project }}-${{ matrix.docker }}
           GIT_HASH_SHORT=$(git rev-parse --short "$GITHUB_SHA")
           docker buildx build \
             ${{ steps.prepare.outputs.buildx_args }} \
@@ -282,7 +284,7 @@ jobs:
     needs: deploy-docker-images
     uses: ./.github/workflows/e2e.yml
     with:
-      bootstrap-image: bluerobotics/blueos-bootstrap:master
+      bootstrap-image: wingxtra/blueos-bootstrap:master
 
   deploy-raspberry-image:
     needs: deploy-docker-images

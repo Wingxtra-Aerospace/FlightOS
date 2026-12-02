@@ -340,7 +340,7 @@ export default Vue.extend({
     },
     updateBootstrap() {
       this.bootstrapDialog = false
-      this.$emit('update-bootstrap', `bluerobotics/blueos-bootstrap:${this.image.tag}`)
+      this.$emit('update-bootstrap', `wingxtra/blueos-bootstrap:${this.image.tag}`)
     },
   },
 })

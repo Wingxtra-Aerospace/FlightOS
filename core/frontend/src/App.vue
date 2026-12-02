@@ -97,7 +97,7 @@
         @click="goHome"
       >
         <v-img
-          alt="Blue Robotics Logo"
+          alt="FlightOS Logo"
           class="shrink mr-2"
           contain
           :src="blueos_logo"
@@ -399,8 +399,8 @@ import stable from 'semver-stable'
 import { t } from 'ttag'
 import Vue, { defineAsyncComponent } from 'vue'
 
-import blueos_blue from '@/assets/img/blueos-logo-blue.svg'
-import blueos_white from '@/assets/img/blueos-logo-white.svg'
+import blueos_blue from '@/assets/img/flightos-logo-blue.svg'
+import blueos_white from '@/assets/img/flightos-logo-white.svg'
 import consoleLogger from '@/libs/console-logger'
 import settings from '@/libs/settings'
 import customization_store from '@/store/customization'
@@ -778,7 +778,7 @@ export default Vue.extend({
       // In an update process the page may not be the 'Main' page, check tour when page changes
       this.checkTour()
       // Env may not exist when running it with `bun vite`
-      const project_name = process.env.PROJECT_NAME ?? 'BlueOS'
+      const project_name = process.env.PROJECT_NAME ?? 'FlightOS'
       if (this.$route.name === this.$router.options.routes!.first()!.name) {
         document.title = project_name
         return
