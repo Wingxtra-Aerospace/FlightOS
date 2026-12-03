@@ -7,7 +7,7 @@
     <v-card-title>{{ t`Ignored serial ports` }}</v-card-title>
     <v-card-subtitle>
       <!-- eslint-disable-next-line max-len -->
-      {{ t`Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or BlueOS reboots.` }}
+      {{ t`Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or FlightOS reboots.` }}
     </v-card-subtitle>
     <v-list dense>
       <v-list-item-group

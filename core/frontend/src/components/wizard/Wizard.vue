@@ -42,10 +42,10 @@
           <v-stepper-content step="0">
             <v-card class="ma-2 pa-5">
               <div class="welcome" style="display: flex; justify-content: center; align-items: center; width: 100%;">
-                {{ t`Welcome to BlueOS!` }}
+                {{ t`Welcome to FlightOS!` }}
               </div>
               <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-              <span v-html="t`Welcome to BlueOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard.`" />
+              <span v-html="t`Welcome to FlightOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard.`" />
             </v-card>
             <v-row class="pa-5 justify-space-between">
               <v-row class="pl-3 pt-2">
@@ -281,7 +281,7 @@
         </v-card-text>
         <v-card-actions class="justify-center pa-4">
           <v-btn
-            v-tooltip="t`The wizard will show again during BlueOS usage`"
+            v-tooltip="t`The wizard will show again during FlightOS usage`"
             color="warning"
             @click="skipWizard()"
           >
@@ -289,7 +289,7 @@
           </v-btn>
           <v-spacer />
           <v-btn
-            v-tooltip="t`The wizard will only show if BlueOS is updated and further configuration is necessary`"
+            v-tooltip="t`The wizard will only show if FlightOS is updated and further configuration is necessary`"
             color="error"
             @click="skipWizard(false)"
           >

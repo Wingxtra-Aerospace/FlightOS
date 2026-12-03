@@ -78,7 +78,7 @@
           elevation="2"
         >
           <!-- eslint-disable-next-line max-len -->
-          {{ t`Turn on Pirate mode to view all available BlueOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${'Blue Robotics'}.` }}
+          {{ t`Turn on Pirate mode to view all available FlightOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${'Blue Robotics'}.` }}
         </v-alert>
 
         <h2>{{ t`Current Version` }}</h2>
@@ -93,7 +93,6 @@
           :new-stable-available="newStableAvailable()"
           :new-beta-available="runningBeta() ? newBetaAvailable() : ''"
           :update-available="updateIsAvailable(current_version)"
-          :latest-stable="latest_stable"
           @apply="setVersion"
           @pull-and-apply="pullAndSetVersion"
         />
@@ -135,7 +134,6 @@
           :bootstrap-version="bootstrap_version"
           :update-available="updateIsAvailable(version)"
           :all-images-loaded="all_images_loaded"
-          :latest-stable="latest_stable"
           :deleting="isBeingDeleted(version)"
           :enable-delete="local_versions.result.local.length > 2"
           @delete="deleteVersion"
@@ -169,7 +167,7 @@
         >
           <v-text-field
             v-model="selected_image"
-            name="BlueOS Remote Repository"
+            name="FlightOS Remote Repository"
             :label="t`Remote repository`"
             :append-icon="selected_image != default_repository ? 'mdi-restore' : undefined"
             @click:append="resetToDefaultRepository()"
@@ -203,7 +201,7 @@
           </div>
           <br>
           <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-          <span v-html="t`You can download BlueOS versions (\`BlueOS-core-docker-image\` files) directly from the Assets in <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the &quot;Manual Upload&quot; section below.`" />
+          <span v-html="t`You can download FlightOS versions (\`BlueOS-core-docker-image\` files) directly from the Assets in <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the &quot;Manual Upload&quot; section below.`" />
         </v-alert>
         <spinning-logo
           v-if="loading_images"
@@ -254,7 +252,7 @@
           </v-tooltip>
         </h2>
         <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-        <span v-html="t`Use this to upload a .tar docker image. These can be downloaded from the BlueOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>.`" />
+        <span v-html="t`Use this to upload a .tar docker image. These can be downloaded from the FlightOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>.`" />
         <v-file-input
           v-if="!disable_upload_controls"
           id="file"
@@ -311,8 +309,8 @@
     />
     <warning-dialog
       v-model="show_restart_warning"
-      :title="t`BlueOS is taking too long to restart`"
-      :message="t`The update may have failed or BlueOS is still starting up. Do you want to reload the page or skip?`"
+      :title="t`FlightOS is taking too long to restart`"
+      :message="t`The update may have failed or FlightOS is still starting up. Do you want to reload the page or skip?`"
       :confirm-label="t`Reload page`"
       :cancel-label="t`Skip`"
       confirm-color="primary"
@@ -761,7 +759,7 @@ export default Vue.extend({
       const fullname: string = Array.isArray(args) ? args[0] : args
       await this.updateMajorTomIfNeeded()
       // This streams the output of docker pull
-      this.pull_step = 'Updating BlueOS'
+      this.pull_step = 'Updating FlightOS'
       this.pull_output = 'Fetching remote image...'
       this.show_pull_output = true
       await this.pullVersion(fullname)
@@ -960,7 +958,7 @@ export default Vue.extend({
           this.show_commit_dialog = false
           notifier.pushSuccess(
             'VERSION_CHOOSER_COMMIT_SUCCESS',
-            `Committed running BlueOS as ${repository}:${tag}`,
+            `Committed running FlightOS as ${repository}:${tag}`,
             true,
           )
           return this.loadLocalVersions()

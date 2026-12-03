@@ -19,7 +19,7 @@ from fastapi_versioning import VersionedFastAPI
 
 application = FastAPI(
     title="Version Chooser API",
-    description="Version Chooser is the BlueOS service responsible for managing BlueOS versions",
+    description="Version Chooser is the FlightOS service responsible for managing FlightOS versions",
     default_response_class=PrettyJSONResponse,
 )
 application.router.route_class = GenericErrorHandlingRoute

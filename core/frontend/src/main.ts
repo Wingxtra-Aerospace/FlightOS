@@ -39,17 +39,19 @@ Vue.component('VTour', VTour)
 Vue.component('VStep', VStep)
 Vue.prototype.$tours = {}
 
-const project = 'BlueOS'
+const project = 'FlightOS'
 // Avoid logging local development
 const version = import.meta.env.VITE_APP_GIT_DESCRIBE
 const isOfficialTag = version?.includes('tags/')
 const release = `${project}@${version}`.replace('tags/', '').replace(/\//g, ':')
 console.info(`Running: ${release}`)
-if (version && isOfficialTag) {
+// Crash reports go to Wingxtra's Sentry project only when the build is given one
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN
+if (sentryDsn && version && isOfficialTag) {
   Sentry.init({
     Vue,
     release,
-    dsn: 'https://d87285a04a74f71aac13445f60506708@o4507696465707008.ingest.us.sentry.io/4507765318615040',
+    dsn: sentryDsn,
     integrations: [
       Sentry.browserTracingIntegration({ router }),
       Sentry.replayIntegration(),

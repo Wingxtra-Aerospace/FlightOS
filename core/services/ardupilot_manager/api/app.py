@@ -15,7 +15,7 @@ from fastapi_versioning import VersionedFastAPI
 
 application = FastAPI(
     title="AutoPilot Manager API",
-    description="AutoPilot Manager is responsible for managing AutoPilot devices connected to BlueOS.",
+    description="AutoPilot Manager is responsible for managing AutoPilot devices connected to FlightOS.",
     default_response_class=PrettyJSONResponse,
     debug=True,  # TODO - Add debug after based on args
 )

@@ -212,10 +212,6 @@ export default Vue.extend({
       type: String as PropType<string | undefined>,
       default: undefined,
     },
-    latestStable: {
-      type: String as PropType<string | undefined>,
-      default: undefined,
-    },
     upToDate: {
       type: Boolean,
       default: false,
@@ -306,7 +302,7 @@ export default Vue.extend({
       return isSemVer(this.docsTag) || this.docsTag === 'master'
     },
     docsUrl(): string {
-      return getDocsUrl(this.docsTag, this.latestStable)
+      return getDocsUrl()
     },
     displayTag(): string {
       if (this.image.tag === 'factory') {

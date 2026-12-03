@@ -39,7 +39,7 @@
       type="warning"
       class="mb-4"
     >
-      {{ t`PWM type is not supported by BlueOS.` }}
+      {{ t`PWM type is not supported by FlightOS.` }}
     </v-alert>
   </div>
 </template>

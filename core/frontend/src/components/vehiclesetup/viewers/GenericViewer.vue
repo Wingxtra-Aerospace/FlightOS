@@ -80,11 +80,11 @@
       <p class="text-center text-body-2" style="max-width: 350px">
         {{ t`If you want to add a custom 3D model please follow the instructions in` }}
         <a
-          href="https://blueos.cloud/docs/latest/usage/advanced/#vehicle-model"
+          href="https://github.com/Wingxtra-Aerospace/FlightOS#readme"
           target="_blank"
           class="text-decoration-none"
         >
-          {{ t`BlueOS Documentation` }}
+          {{ t`FlightOS Documentation` }}
         </a>
       </p>
     </div>

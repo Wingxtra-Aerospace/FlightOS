@@ -16,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi_versioning import VersionedFastAPI, version
 from loguru import logger
-from settings import Interface, ServiceTypes, SettingsV4
+from settings import Interface, ServiceTypes, SettingsV5
 from typedefs import InterfaceType, IpInfo, MdnsEntry
 from uvicorn import Config, Server
 from zeroconf import IPVersion
@@ -81,12 +81,12 @@ class AsyncRunner:
 
 
 class Beacon:
-    DEFAULT_HOSTNAME = "blueos"
+    DEFAULT_HOSTNAME = "flightos"
 
     def __init__(self) -> None:
         self.runners: Dict[str, AsyncRunner] = {}
         try:
-            self.manager = PydanticManager(SERVICE_NAME, SettingsV4)
+            self.manager = PydanticManager(SERVICE_NAME, SettingsV5)
         except Exception as e:
             logger.warning(f"failed to load configuration file ({e}), loading defaults")
             self.load_default_settings()
@@ -103,8 +103,8 @@ class Beacon:
         current_folder = pathlib.Path(__file__).parent.resolve()
         default_settings_file = current_folder / "default-settings.json"
         logger.debug("loading settings from ", default_settings_file)
-        self.manager = PydanticManager(SERVICE_NAME, SettingsV4, load=False)
-        self.manager.settings = self.manager.load_from_file(SettingsV4, default_settings_file)
+        self.manager = PydanticManager(SERVICE_NAME, SettingsV5, load=False)
+        self.manager.settings = self.manager.load_from_file(SettingsV5, default_settings_file)
         self.manager.save()
 
     def load_service_types(self) -> Dict[str, ServiceTypes]:
@@ -147,7 +147,7 @@ class Beacon:
         self.manager.save()
 
     def get_vehicle_name(self) -> str:
-        return self.manager.settings.vehicle_name or "BlueROV2"
+        return self.manager.settings.vehicle_name or "Drone"
 
     def create_async_service_infos(
         self, interface: Interface, service_name: str, domain_name: str, ip: str

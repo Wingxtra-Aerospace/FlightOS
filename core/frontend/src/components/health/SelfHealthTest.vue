@@ -15,7 +15,7 @@
         @click="onFactoryWarningClick"
       >
         <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-        <span v-html="t`This vehicle is running its &quot;factory&quot; version of BlueOS. This generally means something went wrong, and the system reverted to this version in order to recover. Please file an issue at <a href='https://github.com/bluerobotics/BlueOS/issues' target='_blank'>BlueOS/issues</a> or post on our <a href='https://discuss.bluerobotics.com/c/bluerobotics-software/blue-os/85' target='_blank'>forum</a>. Please include the <a href='#' class='js-download-logs'>System logs</a> if possible, and what you were doing when this happened.`" />
+        <span v-html="t`This vehicle is running its &quot;factory&quot; version of FlightOS. This generally means something went wrong, and the system reverted to this version in order to recover. Please file an issue at <a href='https://github.com/Wingxtra-Aerospace/FlightOS/issues' target='_blank'>FlightOS/issues</a> or contact <a href='https://wingxtra.com' target='_blank'>Wingxtra Aerospace</a>. Please include the <a href='#' class='js-download-logs'>System logs</a> if possible, and what you were doing when this happened.`" />
       </v-alert>
     </v-row>
   </v-container>

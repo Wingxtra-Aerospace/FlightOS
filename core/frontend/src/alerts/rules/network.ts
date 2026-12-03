@@ -33,7 +33,7 @@ const rules: AlertRule[] = defineRules([
     service: wifi_service,
     level: NotificationLevel.Warning,
     title: t`WiFi is unavailable`,
-    description: t`BlueOS cannot reach the WiFi manager. Check the WiFi adapter.`,
+    description: t`FlightOS cannot reach the WiFi manager. Check the WiFi adapter.`,
     condition: () => {
       if (!wifi.network_status || !wifi.saved_networks?.length) {
         return undefined

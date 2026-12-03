@@ -14,7 +14,7 @@
                 {{ t`Settings` }}
               </h1>
               <p class="text-body-2 text--secondary mb-0">
-                {{ t`Configure BlueOS system preferences and manage data` }}
+                {{ t`Configure FlightOS system preferences and manage data` }}
               </p>
             </div>
           </div>
@@ -31,7 +31,7 @@
                   {{ t`Appearance` }}
                 </div>
                 <div class="text-caption text--secondary">
-                  {{ t`Customize how BlueOS looks` }}
+                  {{ t`Customize how FlightOS looks` }}
                 </div>
               </div>
             </v-card-title>
@@ -259,7 +259,7 @@
                         {{ t`System Logs` }}
                       </div>
                       <div class="text-caption text--secondary">
-                        {{ t`BlueOS service logs` }}
+                        {{ t`FlightOS service logs` }}
                         <v-chip
                           v-if="log_folder_size"
                           x-small
@@ -274,7 +274,7 @@
                 </v-col>
                 <v-col cols="12" sm="6" class="text-sm-right mt-3 mt-sm-0">
                   <v-btn
-                    v-tooltip="t`Download logs for all BlueOS services`"
+                    v-tooltip="t`Download logs for all FlightOS services`"
                     class="mr-2"
                     outlined
                     small
@@ -440,14 +440,14 @@
                             {{ t`Reset Settings` }}
                           </div>
                           <div class="text-caption text--secondary">
-                            {{ t`Restore all BlueOS services to defaults` }}
+                            {{ t`Restore all FlightOS services to defaults` }}
                           </div>
                         </div>
                       </div>
                     </v-col>
                     <v-col cols="12" class="mt-3">
                       <v-btn
-                        v-tooltip="t`Reset all BlueOS settings to factory defaults`"
+                        v-tooltip="t`Reset all FlightOS settings to factory defaults`"
                         outlined
                         color="error"
                         @click="confirm_reset_settings"
@@ -592,7 +592,7 @@ export default Vue.extend({
     },
     resetWarningMessage(): string {
       return (
-        'Resetting will restore BlueOS services to their default configurations.\n'
+        'Resetting will restore FlightOS services to their default configurations.\n'
         + 'This action cannot be undone. Proceed?'
       )
     },
@@ -603,7 +603,7 @@ export default Vue.extend({
       if (this.pending_log_clear_type === 'mavlink') {
         return 'All MAVLink (autopilot flight) logs will be permanently deleted. This action cannot be undone.'
       }
-      return 'All BlueOS service logs will be permanently deleted. This action cannot be undone.'
+      return 'All FlightOS service logs will be permanently deleted. This action cannot be undone.'
     },
     log_size_warning(): boolean {
       const one_hundred_MB = 100 * 2 ** 20

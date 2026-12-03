@@ -74,7 +74,7 @@
           <v-divider style="z-index: 4 !important;" />
         </div>
       </template>
-      <span>{{ t`This extension is not compatible with current machine architecture running BlueOS.` }}</span>
+      <span>{{ t`This extension is not compatible with current machine architecture running FlightOS.` }}</span>
     </v-tooltip>
     <div class="bottom-gradient-fade" />
     <div class="bottom-gradient" />

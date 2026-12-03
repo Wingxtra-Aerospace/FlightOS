@@ -171,3 +171,37 @@ class SettingsV4(SettingsV3):
             super().migrate(data)
 
         data["VERSION"] = SettingsV4.STATIC_VERSION
+
+
+class SettingsV5(SettingsV4):
+    def migrate(self, data: Dict[str, Any]) -> None:
+        if data["VERSION"] == SettingsV5.STATIC_VERSION:
+            return
+
+        if data["VERSION"] < SettingsV5.STATIC_VERSION:
+            super().migrate(data)
+
+        # FlightOS renames the default "blueos" mDNS names, keeping "blueos" on wired links for older tools.
+        # A hostname chosen by the user is kept, only taking over the hotspot name.
+        try:
+            hostname = next(iter(data["default"]["domain_names"]), "blueos")
+            if hostname == "blueos":
+                data["default"]["domain_names"] = ["flightos"]
+            for interface in data["interfaces"]:
+                if hostname == "blueos":
+                    renamed = [
+                        "flightos" + name[len("blueos") :] if name == "blueos" or name.startswith("blueos-") else name
+                        for name in interface["domain_names"]
+                    ]
+                    if "blueos" in interface["domain_names"]:
+                        renamed.append("blueos")
+                else:
+                    renamed = [
+                        f"{hostname}-hotspot" if name == "blueos-hotspot" else name
+                        for name in interface["domain_names"]
+                    ]
+                interface["domain_names"] = list(dict.fromkeys(renamed))
+        except Exception as e:
+            logger.error(f"unable to update SettingsV4 to SettingsV5: {e}")
+
+        data["VERSION"] = SettingsV5.STATIC_VERSION

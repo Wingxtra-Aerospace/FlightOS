@@ -15,7 +15,7 @@ const DEFAULT_REMOTE_IMAGE = 'wingxtra/blueos-core'
 const RELEASES_API_URL = 'https://api.github.com/repos/Wingxtra-Aerospace/FlightOS/releases'
 // GitHub's own render keeps the notes identical to the release page, pull request links included
 const RELEASE_NOTES_MEDIA_TYPE = 'application/vnd.github.html+json'
-const DOCS_URL = 'https://blueos.cloud/docs'
+const DOCS_URL = 'https://github.com/Wingxtra-Aerospace/FlightOS#readme'
 
 const notifier = new Notifier(version_chooser_service)
 
@@ -212,25 +212,9 @@ async function getReleaseNotes(repository: string, tag: string): Promise<Release
   return request
 }
 
-/**
- * The docs site publishes one path per release line (`/docs/1.4/`) up to the current stable one.
- * Pre-releases of a line that is not out yet, and anything that is not a 1.x+ version, are only
- * covered by `/docs/latest/`.
- * @param latest_stable_tag - Newest stable tag known, when the remote versions are available
- */
-function getDocsUrl(tag: string, latest_stable_tag?: string): string {
-  const version = toSemVer(tag)
-  if (version === null || version.major < 1) {
-    return `${DOCS_URL}/latest/`
-  }
-
-  const latest_stable = latest_stable_tag ? toSemVer(latest_stable_tag) : null
-  const release_line = new SemVer(`${version.major}.${version.minor}.0`)
-  const line_is_documented = latest_stable === null
-    ? version.prerelease.length === 0
-    : !sem_ver_greater(release_line, latest_stable)
-
-  return line_is_documented ? `${DOCS_URL}/${version.major}.${version.minor}/` : `${DOCS_URL}/latest/`
+// FlightOS keeps one set of docs, its README, for every version
+function getDocsUrl(): string {
+  return DOCS_URL
 }
 
 async function loadLocalVersions(): Promise<LocalVersionsQuery> {

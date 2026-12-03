@@ -28,13 +28,7 @@ from commonwealth.utils.apis import (
     use_local_docs_assets,
 )
 from commonwealth.utils.decorators import temporary_cache
-from commonwealth.utils.general import (
-    CpuType,
-    blueos_version,
-    get_cpu_type,
-    local_hardware_identifier,
-    local_unique_identifier,
-)
+from commonwealth.utils.general import CpuType, get_cpu_type
 from commonwealth.utils.logs import InterceptHandler, init_logger
 from commonwealth.utils.sentry_config import init_sentry_async
 from fastapi import FastAPI, HTTPException
@@ -72,14 +66,6 @@ class Website(Enum):
         "hostname": "amazon.com",
         "path": "/",
         "port": 80,
-    }
-    BlueOS = {
-        "hostname": "telemetry.blueos.cloud",
-        "path": "/ping/?"
-        + f"&blueos_id={local_unique_identifier()}"
-        + f"&hardware_id={local_hardware_identifier()}"
-        + f"&version={blueos_version()}",
-        "port": 443,
     }
     Cloudflare = {
         "hostname": "1.1.1.1",
@@ -572,7 +558,7 @@ class Helper:
 
 fast_api_app = FastAPI(
     title="Helper API",
-    description="Everybody's helper to find web services that are running in BlueOS.",
+    description="Everybody's helper to find web services that are running in FlightOS.",
     default_response_class=PrettyJSONResponse,
 )
 fast_api_app.router.route_class = GenericErrorHandlingRoute
@@ -619,7 +605,7 @@ def hardware_id() -> Any:
 @fast_api_app.get(
     "/software_id",
     response_model=str,
-    summary="An UUID that can be used as unique identifier, generated once on BlueOS first boot.",
+    summary="An UUID that can be used as unique identifier, generated once on FlightOS first boot.",
 )
 @version(1, 0)
 @cache
@@ -701,7 +687,7 @@ async def _ping(host: str, interface_addr: Optional[str]) -> PingResult:
     if process.returncode == 0:
         match = re.search(r"time[=<]([\d.]+) ms", stdout.decode(errors="replace"))
         return PingResult(reachable=True, latency_ms=float(match.group(1)) if match else None)
-    # ICMP-deaf HTTP hosts (amazon.com, telemetry.blueos.cloud) still have internet.
+    # ICMP-deaf HTTP hosts (amazon.com) still have internet.
     start = time.monotonic()
     if await _tcp_reachable(host, (80, 443), interface_addr):
         return PingResult(reachable=True, latency_ms=(time.monotonic() - start) * 1000)

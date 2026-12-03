@@ -76,37 +76,62 @@ def test_first_boot_loads_defaults(settings_dir: Path) -> None:
     manager = beacon.Beacon()
     assert set(manager.service_types) == {"_mavlink", "_http"}
     assert manager.service_types["_mavlink"].get_properties() == {"name": "ardusub"}
-    assert manager.get_hostname() == "blueos"
-    assert manager.settings.default.domain_names == ["blueos"]
-    assert manager.get_vehicle_name() == "BlueROV2"
-    assert (settings_dir / "settings-4.json").exists()
+    assert manager.get_hostname() == "flightos"
+    assert manager.settings.default.domain_names == ["flightos"]
+    assert manager.get_vehicle_name() == "Drone"
+    assert (settings_dir / "settings-5.json").exists()
 
 
-def test_migrates_v1_settings_to_v4(settings_dir: Path) -> None:
+def test_migrates_v1_settings_to_v5(settings_dir: Path) -> None:
     settings_dir.mkdir()
     (settings_dir / "settings-1.json").write_text(json.dumps(V1_SETTINGS), encoding="utf-8")
     settings = beacon.Beacon().settings
-    assert settings.VERSION == 4
+    assert settings.VERSION == 5
     assert settings.default.domain_names == ["myboat"]
     assert {interface.name: interface.domain_names for interface in settings.interfaces} == {
         "wlan0": ["myboat-wifi"],
-        "uap0": ["blueos-hotspot"],
+        "uap0": ["myboat-hotspot"],
     }
 
 
-@pytest.mark.parametrize("content", ["{not json", "", json.dumps({"VERSION": 4, "default": "oops"})])
+def test_migrates_default_blueos_names_to_flightos(settings_dir: Path) -> None:
+    settings_dir.mkdir()
+    v4_settings = {
+        "VERSION": 4,
+        "default": {"domain_names": ["blueos"], "advertise": ["_http"], "ip": "ips[0]"},
+        "blacklist": ["lo"],
+        "interfaces": [
+            {"name": "eth0", "domain_names": ["blueos", "blueos-ethernet", "companion"], "advertise": ["_http"]},
+            {"name": "wlan0", "domain_names": ["blueos-wifi"], "advertise": ["_http"]},
+            {"name": "uap0", "domain_names": ["blueos-hotspot"], "advertise": ["_http"]},
+        ],
+        "advertisement_types": [{"name": "_http", "protocol": "_tcp", "port": 80}],
+        "vehicle_name": "Spider",
+    }
+    (settings_dir / "settings-4.json").write_text(json.dumps(v4_settings), encoding="utf-8")
+    manager = beacon.Beacon()
+    assert manager.get_hostname() == "flightos"
+    assert manager.get_vehicle_name() == "Spider"
+    assert {interface.name: interface.domain_names for interface in manager.settings.interfaces} == {
+        "eth0": ["flightos", "flightos-ethernet", "companion", "blueos"],
+        "wlan0": ["flightos-wifi"],
+        "uap0": ["flightos-hotspot"],
+    }
+
+
+@pytest.mark.parametrize("content", ["{not json", "", json.dumps({"VERSION": 5, "default": "oops"})])
 def test_broken_settings_file_falls_back_to_defaults(settings_dir: Path, content: str) -> None:
     settings_dir.mkdir()
-    (settings_dir / "settings-4.json").write_text(content, encoding="utf-8")
+    (settings_dir / "settings-5.json").write_text(content, encoding="utf-8")
     manager = beacon.Beacon()
     assert set(manager.service_types) == {"_mavlink", "_http"}
-    assert manager.get_hostname() == "blueos"
+    assert manager.get_hostname() == "flightos"
     assert {interface.name: interface.domain_names for interface in manager.settings.interfaces} == {
-        "eth0": ["blueos", "blueos-ethernet", "companion"],
-        "wlan0": ["blueos-wifi"],
-        "uap0": ["blueos-hotspot"],
+        "eth0": ["flightos", "flightos-ethernet", "companion", "blueos"],
+        "wlan0": ["flightos-wifi"],
+        "uap0": ["flightos-hotspot"],
     }
-    json.loads((settings_dir / "settings-4.json").read_text(encoding="utf-8"))
+    json.loads((settings_dir / "settings-5.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.usefixtures("settings_dir")
@@ -116,7 +141,7 @@ def test_hostname_and_vehicle_name_persist_per_interface_type() -> None:
     manager.set_vehicle_name("Nautilus")
     restarted = beacon.Beacon()
     assert {interface.name: interface.domain_names for interface in restarted.settings.interfaces} == {
-        "eth0": ["myrov", "myrov-ethernet", "companion", "blueos"],
+        "eth0": ["myrov", "myrov-ethernet", "companion", "blueos", "flightos"],
         "wlan0": ["myrov-wifi"],
         "uap0": ["myrov-hotspot"],
     }
@@ -127,12 +152,12 @@ def test_hostname_and_vehicle_name_persist_per_interface_type() -> None:
 @pytest.mark.usefixtures("settings_dir")
 def test_renaming_replaces_the_previous_hostname_on_wired_interfaces() -> None:
     manager = beacon.Beacon()
-    for hostname in ["myrov", "myrov", "blueos2", "blueos2"]:
+    for hostname in ["myrov", "myrov", "flightos2", "flightos2"]:
         manager.set_hostname(hostname)
     eth0 = manager.settings.get_interface_or_create_default("eth0")
-    assert eth0.domain_names == ["blueos2", "blueos2-ethernet", "companion", "blueos"]
-    manager.set_hostname("blueos")
-    assert eth0.domain_names == ["blueos", "blueos-ethernet", "companion"]
+    assert eth0.domain_names == ["flightos2", "flightos2-ethernet", "companion", "blueos", "flightos"]
+    manager.set_hostname("flightos")
+    assert eth0.domain_names == ["flightos", "flightos-ethernet", "companion", "blueos"]
 
 
 @pytest.mark.usefixtures("settings_dir")

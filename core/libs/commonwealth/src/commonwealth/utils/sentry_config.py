@@ -7,19 +7,20 @@ import sentry_sdk
 
 def _get_sentry_config() -> Optional[Dict[str, Any]]:
     """
-    Retrieves the Sentry configuration for the BlueOS backend project
+    Retrieves the Sentry configuration for the FlightOS backend project
 
     Returns:
         Optional[ClientConstructor]: The Sentry configuration if valid, otherwise None.
     """
 
-    SENTRY_PROJECT = "BlueOS"
-    SENTRY_DSN = "https://d93d1be8ddb7d5e1f45fb1eeca287eac@o4507696465707008.ingest.us.sentry.io/4509446521683968"
+    SENTRY_PROJECT = "FlightOS"
+    # Crash reports go to Wingxtra's Sentry project only when the image is given one
+    SENTRY_DSN = os.environ.get("SENTRY_DSN")
     VALID_TAG_PATTERN = r"^\d+\.\d+\.\d+-\d+-g[0-9a-f]{7,}$"
 
     git_describe_tag = os.environ.get("GIT_DESCRIBE_TAGS")
 
-    if not git_describe_tag or not re.match(VALID_TAG_PATTERN, git_describe_tag):
+    if not SENTRY_DSN or not git_describe_tag or not re.match(VALID_TAG_PATTERN, git_describe_tag):
         return None
 
     release = f"{SENTRY_PROJECT}@{git_describe_tag}".replace("tags/", "").replace("/", ":")

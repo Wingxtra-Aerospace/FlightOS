@@ -13,9 +13,9 @@
         elevation="2"
         dismissible
       >
-        <h3>{{ t`Welcome to BlueOS!` }}</h3>
+        <h3>{{ t`Welcome to FlightOS!` }}</h3>
         <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-        <span v-html="t`Before you start, we highly recommend <a href='https://blueos.cloud/docs/stable/usage/getting-started/#connect-internet' target='_blank'>connecting to the internet</a> and performing a <a href='https://blueos.cloud/docs/stable/usage/getting-started/#select-version' target='_blank'>system update to the latest available BlueOS version</a>.`" />
+        <span v-html="t`Before you start, we highly recommend <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>connecting to the internet</a> and performing a <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>system update to the latest available FlightOS version</a>.`" />
       </v-alert>
       <self-health-test />
     </v-row>

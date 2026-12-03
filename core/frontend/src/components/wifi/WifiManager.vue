@@ -136,7 +136,7 @@
               height="200"
             >
           </div>
-          <span>{{ t`Scan this QR code with your phone to connect to BlueOS's hotspot.` }}</span>
+          <span>{{ t`Scan this QR code with your phone to connect to FlightOS's hotspot.` }}</span>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -145,7 +145,7 @@
       v-model="show_hotspot_disconnect_warning"
       :message="
         // eslint-disable-next-line max-len
-        t`This hotspot is currently being used to access BlueOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?`
+        t`This hotspot is currently being used to access FlightOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?`
       "
       :confirm-label="t`Turn off hotspot`"
       @confirm="toggleHotspot"

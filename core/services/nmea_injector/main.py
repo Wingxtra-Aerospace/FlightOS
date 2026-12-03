@@ -20,7 +20,7 @@ from uvicorn import Config, Server
 
 SERVICE_NAME = "nmea-injector"
 
-parser = argparse.ArgumentParser(description="NMEA Injector service for Blue Robotics BlueOS")
+parser = argparse.ArgumentParser(description="NMEA Injector service for FlightOS")
 parser.add_argument("-u", "--udp", type=int, help="change the default UDP input port")
 parser.add_argument("-t", "--tcp", type=int, help="change the default TCP input port")
 

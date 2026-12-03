@@ -96,7 +96,7 @@
             </v-tab>
           </v-tabs>
           <!-- eslint-disable-next-line vue/no-v-html, max-len -->
-          <span v-if="mode === 'server'" v-html="t`Server mode will bind to the given port at the BlueOS device. This means it will receive data from the topside computer at port <B>${escapeHtml(bridge.udp_listen_port)}</B>, and will send data back to the topside computer at the port where the data originated at the topside computer.`" />
+          <span v-if="mode === 'server'" v-html="t`Server mode will bind to the given port at the FlightOS device. This means it will receive data from the topside computer at port <B>${escapeHtml(bridge.udp_listen_port)}</B>, and will send data back to the topside computer at the port where the data originated at the topside computer.`" />
           <!-- eslint-disable-next-line vue/no-v-html, max-len -->
           <span v-else-if="mode === 'client'" v-html="t`Client mode will send data to the given IP address and port. This means it will send data to the topside computer at IP <B>${escapeHtml(bridge.ip)}</B> and port <B>${escapeHtml(bridge.udp_target_port)}</B>. It will receive data back from the topside computer at <b>${bridge.udp_listen_port ? `port ${escapeHtml(bridge.udp_listen_port)}` : t`an automatically assigned port`}</b>.`" />
           <v-text-field

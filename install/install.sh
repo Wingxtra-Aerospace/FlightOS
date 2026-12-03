@@ -16,7 +16,7 @@ RUNNING_IN_CI=0 # default to not running CI mode/docker-in-docker
 usage_help()
 {
     cat <<EOF
-BlueOS Installer
+FlightOS Installer
 Usage: install.sh [options]
 
 Options:
@@ -151,7 +151,7 @@ AVAILABLE_SPACE_MB=$(get_available_space_mb)
 echo "Available space after cleanup: ${AVAILABLE_SPACE_MB}MB"
 
 (( AVAILABLE_SPACE_MB < NECESSARY_SPACE_MB )) && (
-    echo "Not enough free space to install blueos, at least ${NECESSARY_SPACE_MB}MB required"
+    echo "Not enough free space to install FlightOS, at least ${NECESSARY_SPACE_MB}MB required"
     exit 1
 )
 
@@ -241,7 +241,7 @@ test $NO_CLEAN || (
 )
 
 # Start installing necessary files and system configuration
-echo "Going to install BlueOS version ${VERSION}."
+echo "Going to install FlightOS version ${VERSION}."
 
 echo "Downloading and installing udev rules."
 curl -fsSL $ROOT/install/udev/100.autopilot.rules -o /etc/udev/rules.d/100.autopilot.rules
@@ -305,7 +305,7 @@ if [ -z "$HOST_USER" ] || [ "$HOST_USER" == "root" ]; then
 fi
 HOST_UID=$(id -u "$HOST_USER" 2>/dev/null || echo 1000)
 HOST_GID=$(id -g "$HOST_USER" 2>/dev/null || echo 1000)
-echo "Host user for BlueOS: $HOST_USER ($HOST_UID:$HOST_GID)"
+echo "Host user for FlightOS: $HOST_USER ($HOST_UID:$HOST_GID)"
 
 # Create blueos-bootstrap container
 docker create \
@@ -364,7 +364,7 @@ rm -f /etc/systemd/system/dhcpcd.service.d/wait.conf
 
 echo "Installation finished successfully."
 echo "You can access after the reboot:"
-echo "- The computer webpage: http://blueos-avahi.local"
-echo "- The ssh client: $USER@blueos-avahi.local"
+echo "- The computer webpage: http://flightos.local"
+echo "- The ssh client: $USER@flightos-avahi.local"
 echo "System will reboot in 10 seconds."
 sleep 10 && reboot

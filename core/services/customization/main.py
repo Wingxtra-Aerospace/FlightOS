@@ -318,7 +318,7 @@ async def delete_vehicle_image() -> None:
 
 fast_api_app = FastAPI(
     title="Customization API",
-    description="Manage BlueOS visual customization (theme color, 3D model overrides, branding).",
+    description="Manage FlightOS visual customization (theme color, 3D model overrides, branding).",
     default_response_class=PrettyJSONResponse,
 )
 fast_api_app.router.route_class = GenericErrorHandlingRoute

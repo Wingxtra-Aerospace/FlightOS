@@ -41,9 +41,9 @@
             </v-btn>
 
             <v-btn
-              v-tooltip="feedback_available ? 'Directly send us a feedback' : 'Only available on official releases'"
+              v-if="feedback_available"
+              v-tooltip="'Directly send us a feedback'"
               class="ma-2"
-              :disabled="!feedback_available"
               @click="openSimpleReport"
             >
               <v-icon
@@ -56,17 +56,16 @@
             </v-btn>
 
             <v-btn
-              v-tooltip="t`Discuss ideas with the community`"
               class="ma-2"
-              @click="openDiscuss()"
+              @click="openContact()"
             >
               <v-icon
                 left
-                size="16"
+                size="20"
               >
-                $si-discourse
+                mdi-email-outline
               </v-icon>
-              {{ t`On ${'Blue Robotics'} forum` }}
+              {{ t`Contact ${'Wingxtra Aerospace'}` }}
             </v-btn>
           </v-card-actions>
         </v-container>
@@ -77,7 +76,6 @@
 
 <script lang="ts">
 import * as Sentry from '@sentry/vue'
-import { t } from 'ttag'
 import Vue from 'vue'
 
 export default Vue.extend({
@@ -97,10 +95,10 @@ export default Vue.extend({
       this.show_dialog = state
     },
     openGitHub(): void {
-      window.open('https://github.com/bluerobotics/BlueOS/issues/new/choose', '_blank')
+      window.open('https://github.com/Wingxtra-Aerospace/FlightOS/issues/new', '_blank')
     },
-    openDiscuss(): void {
-      window.open(this.discussUrl(), '_blank')
+    openContact(): void {
+      window.open('https://wingxtra.com', '_blank')
     },
     async openSimpleReport(): Promise<void> {
       const feedback = Sentry.getFeedback()
@@ -135,21 +133,6 @@ export default Vue.extend({
 
       this.show_dialog = false
       form.open()
-    },
-    discussUrl(): string {
-      const url = new URL('https://discuss.bluerobotics.com')
-      url.pathname = '/new-topic'
-
-      const parameters = {
-        title: t`BlueOS feedback - (Please add a title here)`,
-        body: 'Blue OS Version: (You can check on the bottom of the main menu)\n- - -\nFeedback content',
-        category_id: 85,
-        tags: ['frontend'],
-      }
-
-      Object.entries(parameters).forEach(([name, value]) => url.searchParams.set(name, value.toString()))
-
-      return url.href
     },
   },
 })

@@ -493,8 +493,8 @@ msgid "Beacon"
 msgstr ""
 
 #: src/views/MainView.vue
-msgid "Before you start, we highly recommend <a href='https://blueos.cloud/docs/stable/usage/getting-started/#connect-internet' target='_blank'>connecting to the internet</a> and performing a <a href='https://blueos.cloud/docs/stable/usage/getting-started/#select-version' target='_blank'>system update to the latest available BlueOS version</a>."
-msgstr "Avant de commencer, nous vous recommandons vivement de <a href='https://blueos.cloud/docs/stable/usage/getting-started/#connect-internet' target='_blank'>vous connecter à Internet</a> et d'effectuer une <a href='https://blueos.cloud/docs/stable/usage/getting-started/#select-version' target='_blank'>mise à jour du système vers la dernière version disponible de BlueOS</a>."
+msgid "Before you start, we highly recommend <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>connecting to the internet</a> and performing a <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>system update to the latest available FlightOS version</a>."
+msgstr "Avant de commencer, nous vous recommandons vivement de <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>vous connecter à Internet</a> et d'effectuer une <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>mise à jour du système vers la dernière version disponible de FlightOS</a>."
 
 #: src/App.vue
 msgid "Beta"
@@ -513,36 +513,36 @@ msgid "Block source"
 msgstr "Bloquer la source"
 
 #: src/components/vehiclesetup/viewers/GenericViewer.vue
-msgid "BlueOS Documentation"
-msgstr "Documentation BlueOS"
+msgid "FlightOS Documentation"
+msgstr "Documentation FlightOS"
 
 #: src/types/frontend_services.ts
-msgid "BlueOS Frontend"
-msgstr "Interface BlueOS"
+msgid "FlightOS Frontend"
+msgstr "Interface FlightOS"
 
 #: src/menus.ts
-msgid "BlueOS Version"
-msgstr "Version de BlueOS"
+msgid "FlightOS Version"
+msgstr "Version de FlightOS"
 
 #: src/App.vue
-msgid "BlueOS Version:"
-msgstr "Version de BlueOS :"
+msgid "FlightOS Version:"
+msgstr "Version de FlightOS :"
 
 #: src/alerts/rules/network.ts
-msgid "BlueOS cannot reach the WiFi manager. Check the WiFi adapter."
-msgstr "BlueOS ne parvient pas à joindre le gestionnaire Wi-Fi. Vérifiez l'adaptateur Wi-Fi."
+msgid "FlightOS cannot reach the WiFi manager. Check the WiFi adapter."
+msgstr "FlightOS ne parvient pas à joindre le gestionnaire Wi-Fi. Vérifiez l'adaptateur Wi-Fi."
 
 #: src/components/app/ReportMenu.vue
 msgid "BlueOS feedback - (Please add a title here)"
 msgstr "Retour sur BlueOS - (veuillez ajouter un titre ici)"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "BlueOS is taking too long to restart"
-msgstr "Le redémarrage de BlueOS prend trop de temps"
+msgid "FlightOS is taking too long to restart"
+msgstr "Le redémarrage de FlightOS prend trop de temps"
 
 #: src/views/SettingsView.vue
-msgid "BlueOS service logs"
-msgstr "Journaux des services BlueOS"
+msgid "FlightOS service logs"
+msgstr "Journaux des services FlightOS"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Board"
@@ -566,8 +566,8 @@ msgid "Bridge"
 msgstr "Passerelle"
 
 #: src/types/frontend_services.ts
-msgid "Bridges management service for BlueOS."
-msgstr "Service de gestion des passerelles pour BlueOS."
+msgid "Bridges management service for FlightOS."
+msgstr "Service de gestion des passerelles pour FlightOS."
 
 #: src/types/frontend_services.ts
 msgid "Bridget"
@@ -578,8 +578,8 @@ msgid "Broadway Decoder"
 msgstr "Décodeur Broadway"
 
 #: src/menus.ts
-msgid "Browse all the files in BlueOS. Useful for fetching logs, tweaking configurations, and development."
-msgstr "Parcourez tous les fichiers de BlueOS. Utile pour récupérer des journaux, ajuster des configurations et pour le développement."
+msgid "Browse all the files in FlightOS. Useful for fetching logs, tweaking configurations, and development."
+msgstr "Parcourez tous les fichiers de FlightOS. Utile pour récupérer des journaux, ajuster des configurations et pour le développement."
 
 #: src/components/app/ReportMenu.vue
 msgid "Bug report / Feature request"
@@ -930,8 +930,8 @@ msgid "Configure & Install"
 msgstr "Configurer et installer"
 
 #: src/views/SettingsView.vue
-msgid "Configure BlueOS system preferences and manage data"
-msgstr "Configurer les préférences système de BlueOS et gérer les données"
+msgid "Configure FlightOS system preferences and manage data"
+msgstr "Configurer les préférences système de FlightOS et gérer les données"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
 msgid "Configure MAVLink system ID"
@@ -1088,8 +1088,8 @@ msgid "Customize"
 msgstr "Personnalisation"
 
 #: src/views/SettingsView.vue
-msgid "Customize how BlueOS looks"
-msgstr "Personnaliser l'apparence de BlueOS"
+msgid "Customize how FlightOS looks"
+msgstr "Personnaliser l'apparence de FlightOS"
 
 #: src/components/ethernet/DHCPServerDialog.vue
 #, javascript-format
@@ -1363,8 +1363,8 @@ msgid "Download log"
 msgstr "Télécharger le journal"
 
 #: src/views/SettingsView.vue
-msgid "Download logs for all BlueOS services"
-msgstr "Télécharger les journaux de tous les services BlueOS"
+msgid "Download logs for all FlightOS services"
+msgstr "Télécharger les journaux de tous les services FlightOS"
 
 #: src/components/logs/LogManager.vue
 msgid "Download selected logs"
@@ -1819,8 +1819,8 @@ msgid "GeoIP coordinates:"
 msgstr "Coordonnées GeoIP :"
 
 #: src/components/cloud/CloudSettingsTab.vue
-msgid "Go to BlueOS Cloud"
-msgstr "Aller sur BlueOS Cloud"
+msgid "Go to FlightOS Cloud"
+msgstr "Aller sur FlightOS Cloud"
 
 #: src/components/cloud/CloudSyncStatusTab.vue
 msgid "Go to My Missions"
@@ -2074,8 +2074,8 @@ msgid "It looks like no available video streams are configured to reach your dev
 msgstr "Il semble qu'aucun flux vidéo disponible ne soit configuré pour atteindre l'adresse IP détectée de votre appareil (${ 0 })."
 
 #: src/components/beacon/BeaconTrayMenu.vue
-msgid "It looks like you are reaching BlueOS via its wi-fi network. This can result in degraded performance."
-msgstr "Il semble que vous accédiez à BlueOS via son réseau Wi-Fi. Cela peut dégrader les performances."
+msgid "It looks like you are reaching FlightOS via its wi-fi network. This can result in degraded performance."
+msgstr "Il semble que vous accédiez à FlightOS via son réseau Wi-Fi. Cela peut dégrader les performances."
 
 #: src/views/SystemInformationView.vue
 msgid "Journal"
@@ -2167,8 +2167,8 @@ msgid "Lights 2"
 msgstr "Éclairage 2"
 
 #: src/menus.ts
-msgid "List all available services found in BlueOS serving http interfaces, and their respective API documentations."
-msgstr "Liste tous les services disponibles dans BlueOS exposant des interfaces HTTP, ainsi que leur documentation d'API respective."
+msgid "List all available services found in FlightOS serving http interfaces, and their respective API documentations."
+msgstr "Liste tous les services disponibles dans FlightOS exposant des interfaces HTTP, ainsi que leur documentation d'API respective."
 
 #: src/components/parameter-editor/ParameterEditor.vue
 msgid "Load"
@@ -2340,16 +2340,16 @@ msgid "Make sure you have a valid region/position specified, then click start an
 msgstr "Assurez-vous d'avoir indiqué une région/position valide, puis cliquez sur démarrer et déplacez le véhicule en mode manuel jusqu'à ce que le message <b>\"CompassLearn: finished\"</b> s'affiche."
 
 #: src/menus.ts
-msgid "Manage BlueOS extensions"
-msgstr "Gérer les extensions BlueOS"
+msgid "Manage FlightOS extensions"
+msgstr "Gérer les extensions FlightOS"
 
 #: src/menus.ts
-msgid "Manage BlueOS versions and update to the latest available."
-msgstr "Gérer les versions de BlueOS et mettre à jour vers la dernière disponible."
+msgid "Manage FlightOS versions and update to the latest available."
+msgstr "Gérer les versions de FlightOS et mettre à jour vers la dernière disponible."
 
 #: src/types/frontend_services.ts
-msgid "Manage BlueOS visual customization (theme color, 3D model overrides, branding)."
-msgstr "Gérer la personnalisation visuelle de BlueOS (couleur du thème, remplacements des modèles 3D, image de marque)."
+msgid "Manage FlightOS visual customization (theme color, 3D model overrides, branding)."
+msgstr "Gérer la personnalisation visuelle de FlightOS (couleur du thème, remplacements des modèles 3D, image de marque)."
 
 #: src/menus.ts
 msgid "Manage MAVLink endpoints for internal/external systems. Use this if you need to connect additional MAVLink systems to your vehicle."
@@ -2364,8 +2364,8 @@ msgid "Manage logs and system data"
 msgstr "Gérer les journaux et les données système"
 
 #: src/types/frontend_services.ts
-msgid "Manage versions of BlueOS and bootstrap"
-msgstr "Gérer les versions de BlueOS et du bootstrap"
+msgid "Manage versions of FlightOS and bootstrap"
+msgstr "Gérer les versions de FlightOS et du bootstrap"
 
 #: src/menus.ts
 msgid "Manage your video devices and video streams."
@@ -2780,8 +2780,8 @@ msgid "Not protected"
 msgstr "Non protégé"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
-msgid "Note that it is necessary to restart the BlueOS core container in order for the vehicle ID change to fully take place."
-msgstr "Notez qu'il est nécessaire de redémarrer le conteneur core de BlueOS pour que le changement d'ID du véhicule soit pleinement effectif."
+msgid "Note that it is necessary to restart the FlightOS core container in order for the vehicle ID change to fully take place."
+msgstr "Notez qu'il est nécessaire de redémarrer le conteneur core de FlightOS pour que le changement d'ID du véhicule soit pleinement effectif."
 
 #: src/components/notifications/NotificationManager.vue
 msgid "Notifications"
@@ -2892,8 +2892,8 @@ msgid "PWM Type"
 msgstr "Type de PWM"
 
 #: src/components/parameter-editor/ServoFunctionMotorEditor.vue
-msgid "PWM type is not supported by BlueOS."
-msgstr "Ce type de PWM n'est pas pris en charge par BlueOS."
+msgid "PWM type is not supported by FlightOS."
+msgstr "Ce type de PWM n'est pas pris en charge par FlightOS."
 
 #: src/components/system-information/NetworkCard.vue
 msgid "Packets received:"
@@ -3298,8 +3298,8 @@ msgid "Reset Settings"
 msgstr "Réinitialiser les réglages"
 
 #: src/views/SettingsView.vue
-msgid "Reset all BlueOS settings to factory defaults"
-msgstr "Réinitialiser tous les réglages de BlueOS aux valeurs d'usine"
+msgid "Reset all FlightOS settings to factory defaults"
+msgstr "Réinitialiser tous les réglages de FlightOS aux valeurs d'usine"
 
 #: src/components/kraken/modals/ExtensionCreationModal.vue
 #: src/components/kraken/modals/ExtensionDetailsModal.vue
@@ -3335,8 +3335,8 @@ msgid "Restart autopilot"
 msgstr "Redémarrer l'autopilote"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
-msgid "Restart the BlueOS core container"
-msgstr "Redémarrer le conteneur core de BlueOS"
+msgid "Restart the FlightOS core container"
+msgstr "Redémarrer le conteneur core de FlightOS"
 
 #: src/views/SettingsView.vue
 msgid "Restart the system to finish the settings reset."
@@ -3351,8 +3351,8 @@ msgid "Restarts the core alone, should be enough in most cases"
 msgstr "Redémarre uniquement le core, ce qui devrait suffire dans la plupart des cas"
 
 #: src/views/SettingsView.vue
-msgid "Restore all BlueOS services to defaults"
-msgstr "Rétablir tous les services BlueOS par défaut"
+msgid "Restore all FlightOS services to defaults"
+msgstr "Rétablir tous les services FlightOS par défaut"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Restore default firmware"
@@ -3363,8 +3363,8 @@ msgid "Restore defaults"
 msgstr "Rétablir les valeurs par défaut"
 
 #: src/components/customization/ThemeCustomization.vue
-msgid "Restore the default BlueOS theme"
-msgstr "Rétablir le thème BlueOS par défaut"
+msgid "Restore the default FlightOS theme"
+msgstr "Rétablir le thème FlightOS par défaut"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Retrieve from Cloud"
@@ -3501,8 +3501,8 @@ msgid "Saving settings, please wait..."
 msgstr "Enregistrement des réglages, veuillez patienter..."
 
 #: src/components/wifi/WifiManager.vue
-msgid "Scan this QR code with your phone to connect to BlueOS's hotspot."
-msgstr "Scannez ce QR code avec votre téléphone pour vous connecter au point d'accès de BlueOS."
+msgid "Scan this QR code with your phone to connect to FlightOS's hotspot."
+msgstr "Scannez ce QR code avec votre téléphone pour vous connecter au point d'accès de FlightOS."
 
 #: src/components/wifi/WifiManager.vue
 msgid "Scanning for wifi networks..."
@@ -3543,8 +3543,8 @@ msgid "Select the router to use for distributing MAVLink data."
 msgstr "Sélectionnez le routeur à utiliser pour distribuer les données MAVLink."
 
 #: src/components/ping/PingIgnoredPorts.vue
-msgid "Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or BlueOS reboots."
-msgstr "Les ports sélectionnés ne sont pas sondés pour détecter des périphériques Ping. Un Ping déjà détecté continue de fonctionner jusqu'à ce qu'il soit débranché ou que BlueOS redémarre."
+msgid "Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or FlightOS reboots."
+msgstr "Les ports sélectionnés ne sont pas sondés pour détecter des périphériques Ping. Un Ping déjà détecté continue de fonctionner jusqu'à ce qu'il soit débranché ou que FlightOS redémarre."
 
 #: src/components/ping/ping1d.vue
 msgid "Send MAVLink DISTANCE_SENSOR messages to the vehicle. This allows ground stations such as QGroundControl to display the information on the telemetry overlay."
@@ -3622,8 +3622,8 @@ msgstr "Serveur à l'écoute sur ${ 0 }"
 
 #: src/components/bridges/BridgeCreationDialog.vue
 #, javascript-format
-msgid "Server mode will bind to the given port at the BlueOS device. This means it will receive data from the topside computer at port <B>${ 0 }</B>, and will send data back to the topside computer at the port where the data originated at the topside computer."
-msgstr "Le mode serveur se lie au port indiqué sur l'appareil BlueOS. Les données de l'ordinateur de surface seront donc reçues sur le port <B>${ 0 }</B>, et les données en retour seront envoyées à l'ordinateur de surface sur le port d'où elles provenaient."
+msgid "Server mode will bind to the given port at the FlightOS device. This means it will receive data from the topside computer at port <B>${ 0 }</B>, and will send data back to the topside computer at the port where the data originated at the topside computer."
+msgstr "Le mode serveur se lie au port indiqué sur l'appareil FlightOS. Les données de l'ordinateur de surface seront donc reçues sur le port <B>${ 0 }</B>, et les données en retour seront envoyées à l'ordinateur de surface sur le port d'où elles provenaient."
 
 #: src/components/speedtest/InternetSpeedTest.vue
 msgid "Server to test internet speed"
@@ -3638,12 +3638,12 @@ msgid "Service Scanner"
 msgstr "Scanner de services"
 
 #: src/types/frontend_services.ts
-msgid "Service responsible for managing wifi configuration on BlueOS."
-msgstr "Service responsable de la gestion de la configuration Wi-Fi de BlueOS."
+msgid "Service responsible for managing wifi configuration on FlightOS."
+msgstr "Service responsable de la gestion de la configuration Wi-Fi de FlightOS."
 
 #: src/types/frontend_services.ts
-msgid "Service to manage BlueOS extensions"
-msgstr "Service de gestion des extensions BlueOS"
+msgid "Service to manage FlightOS extensions"
+msgstr "Service de gestion des extensions FlightOS"
 
 #: src/types/frontend_services.ts
 msgid "Service to manage Pardal"
@@ -3734,8 +3734,8 @@ msgid "Show old messages"
 msgstr "Afficher les anciens messages"
 
 #: src/components/scanner/availableServicesTable.vue
-msgid "Shows all available services running on BlueOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request."
-msgstr "Affiche tous les services disponibles fonctionnant sur BlueOS, avec le port, le nom, la page web, le point de terminaison de l'API REST et la documentation Swagger de chaque version. Les liens vers les points de terminaison de l'API donnent un accès manuel direct aux API et peuvent servir à tester la réponse d'un service à une requête donnée."
+msgid "Shows all available services running on FlightOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request."
+msgstr "Affiche tous les services disponibles fonctionnant sur FlightOS, avec le port, le nom, la page web, le point de terminaison de l'API REST et la documentation Swagger de chaque version. Les liens vers les points de terminaison de l'API donnent un accès manuel direct aux API et peuvent servir à tester la réponse d'un service à une requête donnée."
 
 #: src/components/app/PowerMenu.vue
 msgid "Shuts down the onboard computer"
@@ -4093,16 +4093,16 @@ msgid "The test relies on the <b>motors being correctly connected</b> according 
 msgstr "Le test suppose que <b>les moteurs sont correctement connectés</b> selon le châssis de véhicule sélectionné, et fait tourner chaque moteur individuellement pour vérifier qu'il produit une poussée dans la direction attendue. Le véhicule doit être en eau calme et loin des parois et des objets."
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "The update may have failed or BlueOS is still starting up. Do you want to reload the page or skip?"
-msgstr "La mise à jour a peut-être échoué ou BlueOS est encore en cours de démarrage. Voulez-vous recharger la page ou ignorer ?"
+msgid "The update may have failed or FlightOS is still starting up. Do you want to reload the page or skip?"
+msgstr "La mise à jour a peut-être échoué ou FlightOS est encore en cours de démarrage. Voulez-vous recharger la page ou ignorer ?"
 
 #: src/components/wizard/Wizard.vue
-msgid "The wizard will only show if BlueOS is updated and further configuration is necessary"
-msgstr "L'assistant ne s'affichera que si BlueOS est mis à jour et qu'une configuration supplémentaire est nécessaire"
+msgid "The wizard will only show if FlightOS is updated and further configuration is necessary"
+msgstr "L'assistant ne s'affichera que si FlightOS est mis à jour et qu'une configuration supplémentaire est nécessaire"
 
 #: src/components/wizard/Wizard.vue
-msgid "The wizard will show again during BlueOS usage"
-msgstr "L'assistant s'affichera à nouveau pendant l'utilisation de BlueOS"
+msgid "The wizard will show again during FlightOS usage"
+msgstr "L'assistant s'affichera à nouveau pendant l'utilisation de FlightOS"
 
 #: src/components/customization/ThemeCustomization.vue
 msgid "Theme color, 3D models, logo and vehicle image"
@@ -4126,8 +4126,8 @@ msgid "This Compass is not in use, drag it higher (by the dots) to be able to us
 msgstr "Ce compas n'est pas utilisé, faites-le glisser plus haut (par les points) pour pouvoir l'utiliser."
 
 #: src/components/wifi/DisconnectionDialog.vue
-msgid "This IP address is currently being used to access BlueOS. Deleting it could prevent you from accessing your vehicle. Are you sure you want to disconnect?"
-msgstr "Cette adresse IP est actuellement utilisée pour accéder à BlueOS. La supprimer pourrait vous empêcher d'accéder à votre véhicule. Voulez-vous vraiment vous déconnecter ?"
+msgid "This IP address is currently being used to access FlightOS. Deleting it could prevent you from accessing your vehicle. Are you sure you want to disconnect?"
+msgstr "Cette adresse IP est actuellement utilisée pour accéder à FlightOS. La supprimer pourrait vous empêcher d'accéder à votre véhicule. Voulez-vous vraiment vous déconnecter ?"
 
 #: src/components/vehiclesetup/viewers/GenericViewer.vue
 msgid "This browser does not support the required WebGL features."
@@ -4142,8 +4142,8 @@ msgid "This computer's DNS is not resolving"
 msgstr "Le DNS de cet ordinateur ne résout pas les noms"
 
 #: src/components/kraken/cards/StoreExtensionCard.vue
-msgid "This extension is not compatible with current machine architecture running BlueOS."
-msgstr "Cette extension n'est pas compatible avec l'architecture de la machine qui exécute BlueOS."
+msgid "This extension is not compatible with current machine architecture running FlightOS."
+msgstr "Cette extension n'est pas compatible avec l'architecture de la machine qui exécute FlightOS."
 
 #: src/components/common/NotSafeOverlay.vue
 msgid "This feature is disabled because the vehicle is armed."
@@ -4151,8 +4151,8 @@ msgstr "Cette fonctionnalité est désactivée car le véhicule est armé."
 
 #.  eslint-disable-next-line max-len
 #: src/components/wifi/WifiManager.vue
-msgid "This hotspot is currently being used to access BlueOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?"
-msgstr "Ce point d'accès est actuellement utilisé pour accéder à BlueOS. Le désactiver pourrait vous empêcher d'accéder à votre véhicule. Voulez-vous vraiment le désactiver ?"
+msgid "This hotspot is currently being used to access FlightOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?"
+msgstr "Ce point d'accès est actuellement utilisé pour accéder à FlightOS. Le désactiver pourrait vous empêcher d'accéder à votre véhicule. Voulez-vous vraiment le désactiver ?"
 
 #: src/App.vue
 msgid "This is an advanced feature"
@@ -4192,8 +4192,8 @@ msgid "This vehicle is running its \"factory\" version of BlueOS. This generally
 msgstr "Ce véhicule exécute la version « d'usine » de BlueOS. Cela signifie généralement qu'un problème est survenu et que le système est revenu à cette version pour se rétablir. Veuillez ouvrir un ticket sur <a href='https://github.com/bluerobotics/BlueOS/issues' target='_blank'>BlueOS/issues</a> ou publier un message sur notre <a href='https://discuss.bluerobotics.com/c/bluerobotics-software/blue-os/85' target='_blank'>forum</a>. Veuillez si possible joindre les <a href='#' class='js-download-logs'>journaux système</a> et indiquer ce que vous faisiez lorsque cela s'est produit."
 
 #: src/components/kraken/modals/ExtensionDetailsModal.vue
-msgid "This version is not compatible with current machine running BlueOS"
-msgstr "Cette version n'est pas compatible avec la machine qui exécute BlueOS"
+msgid "This version is not compatible with current machine running FlightOS"
+msgstr "Cette version n'est pas compatible avec la machine qui exécute FlightOS"
 
 #: src/components/vehiclesetup/overview/ParamSets.vue
 msgid "This will effectively wipe your \"eeprom\". You will lose all your parameters, vehicle setup, and calibrations. Use this if you don't know which parameters you changed and need a clean start."
@@ -4286,8 +4286,8 @@ msgstr "Désactiver le point d'accès"
 
 #: src/components/version-chooser/VersionChooser.vue
 #, javascript-format
-msgid "Turn on Pirate mode to view all available BlueOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${ 0 }."
-msgstr "Activez le mode pirate pour afficher toutes les versions de BlueOS disponibles, y compris les installations précédentes stockées à bord, ainsi que les versions stables, bêta et de développement passées et actuelles téléchargeables depuis ${ 0 }."
+msgid "Turn on Pirate mode to view all available FlightOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${ 0 }."
+msgstr "Activez le mode pirate pour afficher toutes les versions de FlightOS disponibles, y compris les installations précédentes stockées à bord, ainsi que les versions stables, bêta et de développement passées et actuelles téléchargeables depuis ${ 0 }."
 
 #: src/components/parameter-editor/RelaySetup.vue
 msgid "Turn relay off"
@@ -4477,8 +4477,8 @@ msgid "Use this to prevent other Linux services (like dnsmasq or dhcpcd) from au
 msgstr "Utilisez cette option pour empêcher d'autres services Linux (comme dnsmasq ou dhcpcd) de modifier automatiquement les serveurs DNS"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "Use this to upload a .tar docker image. These can be downloaded from the BlueOS <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>."
-msgstr "Utilisez ceci pour envoyer une image Docker .tar. Celles-ci peuvent être téléchargées depuis les Assets des <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> de BlueOS, depuis les Artifacts de la <a href='https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> (compte GitHub requis), ou générées localement avec <code>docker save</code>."
+msgid "Use this to upload a .tar docker image. These can be downloaded from the FlightOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>."
+msgstr "Utilisez ceci pour envoyer une image Docker .tar. Celles-ci peuvent être téléchargées depuis les Assets des <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> de FlightOS, depuis les Artifacts de la <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> (compte GitHub requis), ou générées localement avec <code>docker save</code>."
 
 #: src/components/version-chooser/DockerLogin.vue
 msgid "Used by root user"
@@ -4616,8 +4616,8 @@ msgid "Video Streams"
 msgstr "Flux vidéo"
 
 #: src/types/frontend_services.ts
-msgid "Video management service for BlueOS."
-msgstr "Service de gestion vidéo pour BlueOS."
+msgid "Video management service for FlightOS."
+msgstr "Service de gestion vidéo pour FlightOS."
 
 #: src/components/video-manager/VideoDevice.vue
 msgid "Video source is blocked"
@@ -4704,12 +4704,12 @@ msgstr "Page web"
 #: src/App.vue
 #: src/components/wizard/Wizard.vue
 #: src/views/MainView.vue
-msgid "Welcome to BlueOS!"
-msgstr "Bienvenue dans BlueOS !"
+msgid "Welcome to FlightOS!"
+msgstr "Bienvenue dans FlightOS !"
 
 #: src/components/wizard/Wizard.vue
-msgid "Welcome to BlueOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard."
-msgstr "Bienvenue dans BlueOS ! Cet assistant de configuration vous guidera dans la configuration initiale de votre véhicule, notamment le nom du véhicule, le nom d'hôte et le <b>firmware</b>. Si votre véhicule est déjà configuré, vous pouvez ignorer cet assistant."
+msgid "Welcome to FlightOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard."
+msgstr "Bienvenue dans FlightOS ! Cet assistant de configuration vous guidera dans la configuration initiale de votre véhicule, notamment le nom du véhicule, le nom d'hôte et le <b>firmware</b>. Si votre véhicule est déjà configuré, vous pouvez ignorer cet assistant."
 
 #: src/components/version-chooser/VersionCard.vue
 msgid "What's new?"
@@ -4808,8 +4808,8 @@ msgid "You are using a custom docker configuration"
 msgstr "Vous utilisez une configuration Docker personnalisée"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "You can download BlueOS versions (`BlueOS-core-docker-image` files) directly from the Assets in <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the \"Manual Upload\" section below."
-msgstr "Vous pouvez télécharger les versions de BlueOS (fichiers `BlueOS-core-docker-image`) directement depuis les Assets des <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> et les envoyer via la section « Envoi manuel » ci-dessous."
+msgid "You can download FlightOS versions (`BlueOS-core-docker-image` files) directly from the Assets in <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the \"Manual Upload\" section below."
+msgstr "Vous pouvez télécharger les versions de FlightOS (fichiers `BlueOS-core-docker-image`) directement depuis les Assets des <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> et les envoyer via la section « Envoi manuel » ci-dessous."
 
 #: src/components/autopilot/EndpointManager.vue
 msgid "You can start it in the"
@@ -4902,4 +4902,3 @@ msgstr "souhaitez changer de jeton"
 #: src/components/kraken/modals/ExtensionCreationModal.vue
 msgid "yourorganization.yourextension"
 msgstr ""
-

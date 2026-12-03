@@ -28,7 +28,7 @@ async def lifespan(fastapi_app: FastAPI) -> AsyncGenerator[None, None]:  # pylin
 
 application = FastAPI(
     title="Kraken API",
-    description="Kraken is the BlueOS service responsible for installing and managing extensions.",
+    description="Kraken is the FlightOS service responsible for installing and managing extensions.",
     lifespan=lifespan,
 )
 application.router.route_class = GenericErrorHandlingRoute

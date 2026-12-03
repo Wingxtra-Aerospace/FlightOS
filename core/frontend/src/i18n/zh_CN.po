@@ -493,8 +493,8 @@ msgid "Beacon"
 msgstr ""
 
 #: src/views/MainView.vue
-msgid "Before you start, we highly recommend <a href='https://blueos.cloud/docs/stable/usage/getting-started/#connect-internet' target='_blank'>connecting to the internet</a> and performing a <a href='https://blueos.cloud/docs/stable/usage/getting-started/#select-version' target='_blank'>system update to the latest available BlueOS version</a>."
-msgstr "开始之前，强烈建议<a href='https://blueos.cloud/docs/stable/usage/getting-started/#connect-internet' target='_blank'>连接到互联网</a>，并<a href='https://blueos.cloud/docs/stable/usage/getting-started/#select-version' target='_blank'>将系统更新到最新可用的 BlueOS 版本</a>。"
+msgid "Before you start, we highly recommend <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>connecting to the internet</a> and performing a <a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>system update to the latest available FlightOS version</a>."
+msgstr "开始之前，强烈建议<a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>连接到互联网</a>，并<a href='https://github.com/Wingxtra-Aerospace/FlightOS#readme' target='_blank'>将系统更新到最新可用的 FlightOS 版本</a>。"
 
 #: src/App.vue
 msgid "Beta"
@@ -513,36 +513,36 @@ msgid "Block source"
 msgstr "屏蔽源"
 
 #: src/components/vehiclesetup/viewers/GenericViewer.vue
-msgid "BlueOS Documentation"
-msgstr "BlueOS 文档"
+msgid "FlightOS Documentation"
+msgstr "FlightOS 文档"
 
 #: src/types/frontend_services.ts
-msgid "BlueOS Frontend"
-msgstr "BlueOS 前端"
+msgid "FlightOS Frontend"
+msgstr "FlightOS 前端"
 
 #: src/menus.ts
-msgid "BlueOS Version"
-msgstr "BlueOS 版本"
+msgid "FlightOS Version"
+msgstr "FlightOS 版本"
 
 #: src/App.vue
-msgid "BlueOS Version:"
-msgstr "BlueOS 版本："
+msgid "FlightOS Version:"
+msgstr "FlightOS 版本："
 
 #: src/alerts/rules/network.ts
-msgid "BlueOS cannot reach the WiFi manager. Check the WiFi adapter."
-msgstr "BlueOS 无法连接到 Wi-Fi 管理器。请检查 Wi-Fi 适配器。"
+msgid "FlightOS cannot reach the WiFi manager. Check the WiFi adapter."
+msgstr "FlightOS 无法连接到 Wi-Fi 管理器。请检查 Wi-Fi 适配器。"
 
 #: src/components/app/ReportMenu.vue
 msgid "BlueOS feedback - (Please add a title here)"
 msgstr "BlueOS 反馈 -（请在此处添加标题）"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "BlueOS is taking too long to restart"
-msgstr "BlueOS 重启时间过长"
+msgid "FlightOS is taking too long to restart"
+msgstr "FlightOS 重启时间过长"
 
 #: src/views/SettingsView.vue
-msgid "BlueOS service logs"
-msgstr "BlueOS 服务日志"
+msgid "FlightOS service logs"
+msgstr "FlightOS 服务日志"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Board"
@@ -566,8 +566,8 @@ msgid "Bridge"
 msgstr "桥接"
 
 #: src/types/frontend_services.ts
-msgid "Bridges management service for BlueOS."
-msgstr "BlueOS 的桥接管理服务。"
+msgid "Bridges management service for FlightOS."
+msgstr "FlightOS 的桥接管理服务。"
 
 #: src/types/frontend_services.ts
 msgid "Bridget"
@@ -578,8 +578,8 @@ msgid "Broadway Decoder"
 msgstr "Broadway 解码器"
 
 #: src/menus.ts
-msgid "Browse all the files in BlueOS. Useful for fetching logs, tweaking configurations, and development."
-msgstr "浏览 BlueOS 中的所有文件。适用于获取日志、调整配置和开发。"
+msgid "Browse all the files in FlightOS. Useful for fetching logs, tweaking configurations, and development."
+msgstr "浏览 FlightOS 中的所有文件。适用于获取日志、调整配置和开发。"
 
 #: src/components/app/ReportMenu.vue
 msgid "Bug report / Feature request"
@@ -930,8 +930,8 @@ msgid "Configure & Install"
 msgstr "配置并安装"
 
 #: src/views/SettingsView.vue
-msgid "Configure BlueOS system preferences and manage data"
-msgstr "配置 BlueOS 系统偏好并管理数据"
+msgid "Configure FlightOS system preferences and manage data"
+msgstr "配置 FlightOS 系统偏好并管理数据"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
 msgid "Configure MAVLink system ID"
@@ -1088,8 +1088,8 @@ msgid "Customize"
 msgstr "自定义"
 
 #: src/views/SettingsView.vue
-msgid "Customize how BlueOS looks"
-msgstr "自定义 BlueOS 外观"
+msgid "Customize how FlightOS looks"
+msgstr "自定义 FlightOS 外观"
 
 #: src/components/ethernet/DHCPServerDialog.vue
 #, javascript-format
@@ -1363,8 +1363,8 @@ msgid "Download log"
 msgstr "下载日志"
 
 #: src/views/SettingsView.vue
-msgid "Download logs for all BlueOS services"
-msgstr "下载所有 BlueOS 服务的日志"
+msgid "Download logs for all FlightOS services"
+msgstr "下载所有 FlightOS 服务的日志"
 
 #: src/components/logs/LogManager.vue
 msgid "Download selected logs"
@@ -1819,8 +1819,8 @@ msgid "GeoIP coordinates:"
 msgstr "GeoIP 坐标："
 
 #: src/components/cloud/CloudSettingsTab.vue
-msgid "Go to BlueOS Cloud"
-msgstr "前往 BlueOS Cloud"
+msgid "Go to FlightOS Cloud"
+msgstr "前往 FlightOS Cloud"
 
 #: src/components/cloud/CloudSyncStatusTab.vue
 msgid "Go to My Missions"
@@ -2074,8 +2074,8 @@ msgid "It looks like no available video streams are configured to reach your dev
 msgstr "似乎没有可用的视频流配置为发送到您设备检测到的 IP 地址（${ 0 }）。"
 
 #: src/components/beacon/BeaconTrayMenu.vue
-msgid "It looks like you are reaching BlueOS via its wi-fi network. This can result in degraded performance."
-msgstr "您似乎正在通过 BlueOS 的 Wi-Fi 网络访问它，这可能导致性能下降。"
+msgid "It looks like you are reaching FlightOS via its wi-fi network. This can result in degraded performance."
+msgstr "您似乎正在通过 FlightOS 的 Wi-Fi 网络访问它，这可能导致性能下降。"
 
 #: src/views/SystemInformationView.vue
 msgid "Journal"
@@ -2167,8 +2167,8 @@ msgid "Lights 2"
 msgstr "灯光 2"
 
 #: src/menus.ts
-msgid "List all available services found in BlueOS serving http interfaces, and their respective API documentations."
-msgstr "列出 BlueOS 中所有提供 HTTP 接口的可用服务及其各自的 API 文档。"
+msgid "List all available services found in FlightOS serving http interfaces, and their respective API documentations."
+msgstr "列出 FlightOS 中所有提供 HTTP 接口的可用服务及其各自的 API 文档。"
 
 #: src/components/parameter-editor/ParameterEditor.vue
 msgid "Load"
@@ -2340,16 +2340,16 @@ msgid "Make sure you have a valid region/position specified, then click start an
 msgstr "请确保已指定有效的区域/位置，然后点击开始，并在手动模式下驾驶载具四处移动，直到看到消息 <b>\"CompassLearn: finished\"</b>。"
 
 #: src/menus.ts
-msgid "Manage BlueOS extensions"
-msgstr "管理 BlueOS 扩展"
+msgid "Manage FlightOS extensions"
+msgstr "管理 FlightOS 扩展"
 
 #: src/menus.ts
-msgid "Manage BlueOS versions and update to the latest available."
-msgstr "管理 BlueOS 版本并更新到最新可用版本。"
+msgid "Manage FlightOS versions and update to the latest available."
+msgstr "管理 FlightOS 版本并更新到最新可用版本。"
 
 #: src/types/frontend_services.ts
-msgid "Manage BlueOS visual customization (theme color, 3D model overrides, branding)."
-msgstr "管理 BlueOS 外观自定义（主题颜色、3D 模型覆盖、品牌标识）。"
+msgid "Manage FlightOS visual customization (theme color, 3D model overrides, branding)."
+msgstr "管理 FlightOS 外观自定义（主题颜色、3D 模型覆盖、品牌标识）。"
 
 #: src/menus.ts
 msgid "Manage MAVLink endpoints for internal/external systems. Use this if you need to connect additional MAVLink systems to your vehicle."
@@ -2364,8 +2364,8 @@ msgid "Manage logs and system data"
 msgstr "管理日志和系统数据"
 
 #: src/types/frontend_services.ts
-msgid "Manage versions of BlueOS and bootstrap"
-msgstr "管理 BlueOS 和 bootstrap 的版本"
+msgid "Manage versions of FlightOS and bootstrap"
+msgstr "管理 FlightOS 和 bootstrap 的版本"
 
 #: src/menus.ts
 msgid "Manage your video devices and video streams."
@@ -2780,8 +2780,8 @@ msgid "Not protected"
 msgstr "未保护"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
-msgid "Note that it is necessary to restart the BlueOS core container in order for the vehicle ID change to fully take place."
-msgstr "请注意，需要重启 BlueOS core 容器，载具 ID 的更改才能完全生效。"
+msgid "Note that it is necessary to restart the FlightOS core container in order for the vehicle ID change to fully take place."
+msgstr "请注意，需要重启 FlightOS core 容器，载具 ID 的更改才能完全生效。"
 
 #: src/components/notifications/NotificationManager.vue
 msgid "Notifications"
@@ -2892,8 +2892,8 @@ msgid "PWM Type"
 msgstr "PWM 类型"
 
 #: src/components/parameter-editor/ServoFunctionMotorEditor.vue
-msgid "PWM type is not supported by BlueOS."
-msgstr "BlueOS 不支持此 PWM 类型。"
+msgid "PWM type is not supported by FlightOS."
+msgstr "FlightOS 不支持此 PWM 类型。"
 
 #: src/components/system-information/NetworkCard.vue
 msgid "Packets received:"
@@ -3298,8 +3298,8 @@ msgid "Reset Settings"
 msgstr "重置设置"
 
 #: src/views/SettingsView.vue
-msgid "Reset all BlueOS settings to factory defaults"
-msgstr "将所有 BlueOS 设置恢复为出厂默认值"
+msgid "Reset all FlightOS settings to factory defaults"
+msgstr "将所有 FlightOS 设置恢复为出厂默认值"
 
 #: src/components/kraken/modals/ExtensionCreationModal.vue
 #: src/components/kraken/modals/ExtensionDetailsModal.vue
@@ -3335,8 +3335,8 @@ msgid "Restart autopilot"
 msgstr "重启飞控"
 
 #: src/components/vehiclesetup/overview/SystemId.vue
-msgid "Restart the BlueOS core container"
-msgstr "重启 BlueOS core 容器"
+msgid "Restart the FlightOS core container"
+msgstr "重启 FlightOS core 容器"
 
 #: src/views/SettingsView.vue
 msgid "Restart the system to finish the settings reset."
@@ -3351,8 +3351,8 @@ msgid "Restarts the core alone, should be enough in most cases"
 msgstr "仅重启 core，大多数情况下已足够"
 
 #: src/views/SettingsView.vue
-msgid "Restore all BlueOS services to defaults"
-msgstr "将所有 BlueOS 服务恢复为默认值"
+msgid "Restore all FlightOS services to defaults"
+msgstr "将所有 FlightOS 服务恢复为默认值"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Restore default firmware"
@@ -3363,8 +3363,8 @@ msgid "Restore defaults"
 msgstr "恢复默认值"
 
 #: src/components/customization/ThemeCustomization.vue
-msgid "Restore the default BlueOS theme"
-msgstr "恢复默认 BlueOS 主题"
+msgid "Restore the default FlightOS theme"
+msgstr "恢复默认 FlightOS 主题"
 
 #: src/components/autopilot/FirmwareManager.vue
 msgid "Retrieve from Cloud"
@@ -3501,8 +3501,8 @@ msgid "Saving settings, please wait..."
 msgstr "正在保存设置，请稍候……"
 
 #: src/components/wifi/WifiManager.vue
-msgid "Scan this QR code with your phone to connect to BlueOS's hotspot."
-msgstr "使用手机扫描此二维码以连接 BlueOS 热点。"
+msgid "Scan this QR code with your phone to connect to FlightOS's hotspot."
+msgstr "使用手机扫描此二维码以连接 FlightOS 热点。"
 
 #: src/components/wifi/WifiManager.vue
 msgid "Scanning for wifi networks..."
@@ -3543,8 +3543,8 @@ msgid "Select the router to use for distributing MAVLink data."
 msgstr "选择用于分发 MAVLink 数据的路由器。"
 
 #: src/components/ping/PingIgnoredPorts.vue
-msgid "Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or BlueOS reboots."
-msgstr "所选端口不会被探测 Ping 设备。已检测到的 Ping 设备会继续运行，直到被拔出或 BlueOS 重启。"
+msgid "Selected ports are not probed for Ping devices. A Ping that was already detected keeps running until it is unplugged or FlightOS reboots."
+msgstr "所选端口不会被探测 Ping 设备。已检测到的 Ping 设备会继续运行，直到被拔出或 FlightOS 重启。"
 
 #: src/components/ping/ping1d.vue
 msgid "Send MAVLink DISTANCE_SENSOR messages to the vehicle. This allows ground stations such as QGroundControl to display the information on the telemetry overlay."
@@ -3622,8 +3622,8 @@ msgstr "服务器正在监听 ${ 0 }"
 
 #: src/components/bridges/BridgeCreationDialog.vue
 #, javascript-format
-msgid "Server mode will bind to the given port at the BlueOS device. This means it will receive data from the topside computer at port <B>${ 0 }</B>, and will send data back to the topside computer at the port where the data originated at the topside computer."
-msgstr "服务器模式将绑定到 BlueOS 设备上的指定端口。即它将在端口 <B>${ 0 }</B> 接收来自水面计算机的数据，并将数据发回水面计算机上发出数据的端口。"
+msgid "Server mode will bind to the given port at the FlightOS device. This means it will receive data from the topside computer at port <B>${ 0 }</B>, and will send data back to the topside computer at the port where the data originated at the topside computer."
+msgstr "服务器模式将绑定到 FlightOS 设备上的指定端口。即它将在端口 <B>${ 0 }</B> 接收来自水面计算机的数据，并将数据发回水面计算机上发出数据的端口。"
 
 #: src/components/speedtest/InternetSpeedTest.vue
 msgid "Server to test internet speed"
@@ -3638,12 +3638,12 @@ msgid "Service Scanner"
 msgstr "服务扫描器"
 
 #: src/types/frontend_services.ts
-msgid "Service responsible for managing wifi configuration on BlueOS."
-msgstr "负责管理 BlueOS 上 Wi-Fi 配置的服务。"
+msgid "Service responsible for managing wifi configuration on FlightOS."
+msgstr "负责管理 FlightOS 上 Wi-Fi 配置的服务。"
 
 #: src/types/frontend_services.ts
-msgid "Service to manage BlueOS extensions"
-msgstr "管理 BlueOS 扩展的服务"
+msgid "Service to manage FlightOS extensions"
+msgstr "管理 FlightOS 扩展的服务"
 
 #: src/types/frontend_services.ts
 msgid "Service to manage Pardal"
@@ -3734,8 +3734,8 @@ msgid "Show old messages"
 msgstr "显示旧消息"
 
 #: src/components/scanner/availableServicesTable.vue
-msgid "Shows all available services running on BlueOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request."
-msgstr "显示 BlueOS 上运行的所有可用服务，包括服务端口、名称、网页、REST API 端点以及各版本的 Swagger 文档。API 端点链接可直接手动访问 API，可用于测试服务对特定请求的响应。"
+msgid "Shows all available services running on FlightOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request."
+msgstr "显示 FlightOS 上运行的所有可用服务，包括服务端口、名称、网页、REST API 端点以及各版本的 Swagger 文档。API 端点链接可直接手动访问 API，可用于测试服务对特定请求的响应。"
 
 #: src/components/app/PowerMenu.vue
 msgid "Shuts down the onboard computer"
@@ -4093,16 +4093,16 @@ msgid "The test relies on the <b>motors being correctly connected</b> according 
 msgstr "该测试要求<b>电机已按所选载具机架正确连接</b>，并逐个转动电机，以检查其是否在预期方向上产生推力。载具应处于平静水域，并远离墙壁和其他物体。"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "The update may have failed or BlueOS is still starting up. Do you want to reload the page or skip?"
-msgstr "更新可能失败，或 BlueOS 仍在启动中。要重新加载页面还是跳过？"
+msgid "The update may have failed or FlightOS is still starting up. Do you want to reload the page or skip?"
+msgstr "更新可能失败，或 FlightOS 仍在启动中。要重新加载页面还是跳过？"
 
 #: src/components/wizard/Wizard.vue
-msgid "The wizard will only show if BlueOS is updated and further configuration is necessary"
-msgstr "仅当 BlueOS 更新后需要进一步配置时才会显示向导"
+msgid "The wizard will only show if FlightOS is updated and further configuration is necessary"
+msgstr "仅当 FlightOS 更新后需要进一步配置时才会显示向导"
 
 #: src/components/wizard/Wizard.vue
-msgid "The wizard will show again during BlueOS usage"
-msgstr "使用 BlueOS 期间将再次显示向导"
+msgid "The wizard will show again during FlightOS usage"
+msgstr "使用 FlightOS 期间将再次显示向导"
 
 #: src/components/customization/ThemeCustomization.vue
 msgid "Theme color, 3D models, logo and vehicle image"
@@ -4126,8 +4126,8 @@ msgid "This Compass is not in use, drag it higher (by the dots) to be able to us
 msgstr "此罗盘未被使用，请（通过圆点）将其向上拖动以启用。"
 
 #: src/components/wifi/DisconnectionDialog.vue
-msgid "This IP address is currently being used to access BlueOS. Deleting it could prevent you from accessing your vehicle. Are you sure you want to disconnect?"
-msgstr "当前正在使用此 IP 地址访问 BlueOS。删除它可能导致您无法访问载具。确定要断开连接吗？"
+msgid "This IP address is currently being used to access FlightOS. Deleting it could prevent you from accessing your vehicle. Are you sure you want to disconnect?"
+msgstr "当前正在使用此 IP 地址访问 FlightOS。删除它可能导致您无法访问载具。确定要断开连接吗？"
 
 #: src/components/vehiclesetup/viewers/GenericViewer.vue
 msgid "This browser does not support the required WebGL features."
@@ -4142,8 +4142,8 @@ msgid "This computer's DNS is not resolving"
 msgstr "本计算机的 DNS 无法解析"
 
 #: src/components/kraken/cards/StoreExtensionCard.vue
-msgid "This extension is not compatible with current machine architecture running BlueOS."
-msgstr "此扩展与当前运行 BlueOS 的设备架构不兼容。"
+msgid "This extension is not compatible with current machine architecture running FlightOS."
+msgstr "此扩展与当前运行 FlightOS 的设备架构不兼容。"
 
 #: src/components/common/NotSafeOverlay.vue
 msgid "This feature is disabled because the vehicle is armed."
@@ -4151,8 +4151,8 @@ msgstr "载具已解锁，此功能已禁用。"
 
 #.  eslint-disable-next-line max-len
 #: src/components/wifi/WifiManager.vue
-msgid "This hotspot is currently being used to access BlueOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?"
-msgstr "当前正在通过此热点访问 BlueOS。关闭它可能导致您无法访问载具。确定要关闭吗？"
+msgid "This hotspot is currently being used to access FlightOS. Turning it off could prevent you from accessing your vehicle. Are you sure you want to turn it off?"
+msgstr "当前正在通过此热点访问 FlightOS。关闭它可能导致您无法访问载具。确定要关闭吗？"
 
 #: src/App.vue
 msgid "This is an advanced feature"
@@ -4192,8 +4192,8 @@ msgid "This vehicle is running its \"factory\" version of BlueOS. This generally
 msgstr "此载具正在运行 BlueOS 的“出厂”版本。这通常意味着出现了问题，系统已回退到此版本以进行恢复。请在 <a href='https://github.com/bluerobotics/BlueOS/issues' target='_blank'>BlueOS/issues</a> 提交问题，或在我们的<a href='https://discuss.bluerobotics.com/c/bluerobotics-software/blue-os/85' target='_blank'>论坛</a>上发帖。如有可能，请附上<a href='#' class='js-download-logs'>系统日志</a>，并说明问题发生时您正在进行的操作。"
 
 #: src/components/kraken/modals/ExtensionDetailsModal.vue
-msgid "This version is not compatible with current machine running BlueOS"
-msgstr "此版本与当前运行 BlueOS 的设备不兼容"
+msgid "This version is not compatible with current machine running FlightOS"
+msgstr "此版本与当前运行 FlightOS 的设备不兼容"
 
 #: src/components/vehiclesetup/overview/ParamSets.vue
 msgid "This will effectively wipe your \"eeprom\". You will lose all your parameters, vehicle setup, and calibrations. Use this if you don't know which parameters you changed and need a clean start."
@@ -4286,8 +4286,8 @@ msgstr "关闭热点"
 
 #: src/components/version-chooser/VersionChooser.vue
 #, javascript-format
-msgid "Turn on Pirate mode to view all available BlueOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${ 0 }."
-msgstr "开启海盗模式以查看所有可用的 BlueOS 版本，包括存储在设备上的以往安装版本，以及可从 ${ 0 } 下载的历史和当前稳定版、测试版和开发版。"
+msgid "Turn on Pirate mode to view all available FlightOS versions, including previous installs stored onboard, as well as past and current stable, beta, and development releases downloadable from ${ 0 }."
+msgstr "开启海盗模式以查看所有可用的 FlightOS 版本，包括存储在设备上的以往安装版本，以及可从 ${ 0 } 下载的历史和当前稳定版、测试版和开发版。"
 
 #: src/components/parameter-editor/RelaySetup.vue
 msgid "Turn relay off"
@@ -4477,8 +4477,8 @@ msgid "Use this to prevent other Linux services (like dnsmasq or dhcpcd) from au
 msgstr "使用此选项可防止其他 Linux 服务（如 dnsmasq 或 dhcpcd）自动更改 DNS 服务器"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "Use this to upload a .tar docker image. These can be downloaded from the BlueOS <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>."
-msgstr "使用此功能上传 .tar 格式的 Docker 镜像。镜像可从 BlueOS <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> 的 Assets 或 <a href='https://github.com/bluerobotics/BlueOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> 的 Artifacts（需要 GitHub 账户）下载，也可使用 <code>docker save</code> 在本地生成。"
+msgid "Use this to upload a .tar docker image. These can be downloaded from the FlightOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> Assets, or <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> Artifacts (GitHub account required), or generated locally using <code>docker save</code>."
+msgstr "使用此功能上传 .tar 格式的 Docker 镜像。镜像可从 FlightOS <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' rel='noopener noreferrer'>Releases</a> 的 Assets 或 <a href='https://github.com/Wingxtra-Aerospace/FlightOS/actions/workflows/test-and-deploy.yml' target='_blank' rel='noopener noreferrer'>CI</a> 的 Artifacts（需要 GitHub 账户）下载，也可使用 <code>docker save</code> 在本地生成。"
 
 #: src/components/version-chooser/DockerLogin.vue
 msgid "Used by root user"
@@ -4616,8 +4616,8 @@ msgid "Video Streams"
 msgstr "视频流"
 
 #: src/types/frontend_services.ts
-msgid "Video management service for BlueOS."
-msgstr "BlueOS 的视频管理服务。"
+msgid "Video management service for FlightOS."
+msgstr "FlightOS 的视频管理服务。"
 
 #: src/components/video-manager/VideoDevice.vue
 msgid "Video source is blocked"
@@ -4704,12 +4704,12 @@ msgstr "网页"
 #: src/App.vue
 #: src/components/wizard/Wizard.vue
 #: src/views/MainView.vue
-msgid "Welcome to BlueOS!"
-msgstr "欢迎使用 BlueOS！"
+msgid "Welcome to FlightOS!"
+msgstr "欢迎使用 FlightOS！"
 
 #: src/components/wizard/Wizard.vue
-msgid "Welcome to BlueOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard."
-msgstr "欢迎使用 BlueOS！本设置向导将引导您完成载具的初始配置，包括设置载具名称、主机名和<b>固件</b>。如果您的载具已设置完毕，可以跳过此向导。"
+msgid "Welcome to FlightOS! In this setup wizard we will guide you through the initial configuration of your vehicle, including setting up the vehicle name, hostname, and <b>firmware</b>. If your vehicle is already set up, you can skip this wizard."
+msgstr "欢迎使用 FlightOS！本设置向导将引导您完成载具的初始配置，包括设置载具名称、主机名和<b>固件</b>。如果您的载具已设置完毕，可以跳过此向导。"
 
 #: src/components/version-chooser/VersionCard.vue
 msgid "What's new?"
@@ -4808,8 +4808,8 @@ msgid "You are using a custom docker configuration"
 msgstr "您正在使用自定义 Docker 配置"
 
 #: src/components/version-chooser/VersionChooser.vue
-msgid "You can download BlueOS versions (`BlueOS-core-docker-image` files) directly from the Assets in <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the \"Manual Upload\" section below."
-msgstr "您可以直接从 <a href='https://github.com/bluerobotics/BlueOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> 的 Assets 中下载 BlueOS 版本（`BlueOS-core-docker-image` 文件），然后通过下方的“手动上传”部分上传。"
+msgid "You can download FlightOS versions (`BlueOS-core-docker-image` files) directly from the Assets in <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> and upload them using the \"Manual Upload\" section below."
+msgstr "您可以直接从 <a href='https://github.com/Wingxtra-Aerospace/FlightOS/releases' target='_blank' class='white--text' rel='noopener noreferrer'>GitHub Releases</a> 的 Assets 中下载 FlightOS 版本（`BlueOS-core-docker-image` 文件），然后通过下方的“手动上传”部分上传。"
 
 #: src/components/autopilot/EndpointManager.vue
 msgid "You can start it in the"
@@ -4902,4 +4902,3 @@ msgstr "想要更改令牌"
 #: src/components/kraken/modals/ExtensionCreationModal.vue
 msgid "yourorganization.yourextension"
 msgstr ""
-

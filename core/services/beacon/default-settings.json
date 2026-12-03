@@ -1,7 +1,7 @@
 {
-    "VERSION": 4,
+    "VERSION": 5,
     "default": {
-      "domain_names": ["blueos"],
+      "domain_names": ["flightos"],
       "advertise": ["_http"],
       "ip": "ips[0]"
     },
@@ -9,19 +9,19 @@
     "interfaces": [
       {
         "name": "eth0",
-        "domain_names": ["blueos", "blueos-ethernet", "companion"],
+        "domain_names": ["flightos", "flightos-ethernet", "companion", "blueos"],
         "advertise": ["_mavlink", "_http"],
         "ip": "ips[*]"
       },
       {
         "name": "wlan0",
-        "domain_names": ["blueos-wifi"],
+        "domain_names": ["flightos-wifi"],
         "advertise": ["_http"],
         "ip": "ips[0]"
       },
       {
         "name": "uap0",
-        "domain_names": ["blueos-hotspot"],
+        "domain_names": ["flightos-hotspot"],
         "advertise": ["_http"],
         "ip": "ips[0]"
       }

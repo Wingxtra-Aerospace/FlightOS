@@ -19,7 +19,7 @@ const menus = [
     icon: 'mdi-account-hard-hat',
     route: '/tools/available-services',
     advanced: true,
-    text: t`List all available services found in BlueOS serving http interfaces, and their respective API documentations.`,
+    text: t`List all available services found in FlightOS serving http interfaces, and their respective API documentations.`,
   },
   {
     title: t`Bag Editor`,
@@ -29,11 +29,11 @@ const menus = [
     text: t`Editor for Bag Of Holding service.`,
   },
   {
-    title: t`BlueOS Version`,
+    title: t`FlightOS Version`,
     icon: 'mdi-cellphone-arrow-down',
     route: '/tools/version-chooser',
     advanced: false,
-    text: t`Manage BlueOS versions and update to the latest available.`,
+    text: t`Manage FlightOS versions and update to the latest available.`,
   },
   {
     title: t`Disk`,
@@ -47,14 +47,14 @@ const menus = [
     icon: 'mdi-puzzle',
     route: '/tools/extensions-manager',
     advanced: false,
-    text: t`Manage BlueOS extensions`,
+    text: t`Manage FlightOS extensions`,
   },
   {
     title: t`File Browser`,
     icon: 'mdi-file-tree',
     route: '/tools/file-browser',
     advanced: true,
-    text: t`Browse all the files in BlueOS. Useful for fetching logs, tweaking configurations, and development.`,
+    text: t`Browse all the files in FlightOS. Useful for fetching logs, tweaking configurations, and development.`,
   },
   {
     title: t`Log Browser`,

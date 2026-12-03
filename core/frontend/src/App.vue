@@ -78,7 +78,6 @@
         <internet-tray-menu />
         <wifi-tray-menu />
         <ethernet-tray-menu />
-        <cloud-tray-menu v-if="is_cloud_tray_menu_visible" />
         <notification-tray-button />
       </v-app-bar>
     </v-card>
@@ -325,7 +324,7 @@
         <span
           class="build_info"
         >
-          {{ t`BlueOS Version:` }}
+          {{ t`FlightOS Version:` }}
           <a
             target="_blank"
             rel="noopener noreferrer"
@@ -365,10 +364,10 @@
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://bluerobotics.com"
+            href="https://wingxtra.com"
             style="text-decoration:none;"
           >
-            Blue Robotics
+            Wingxtra Aerospace
           </a>
         </span>
       </v-container>
@@ -395,7 +394,6 @@
 </template>
 
 <script lang="ts">
-import stable from 'semver-stable'
 import { t } from 'ttag'
 import Vue, { defineAsyncComponent } from 'vue'
 
@@ -407,7 +405,7 @@ import customization_store from '@/store/customization'
 import helper from '@/store/helper'
 import wifi from '@/store/wifi'
 import { Service } from '@/types/helper'
-import { convertGitDescribeToTag, convertGitDescribeToUrl } from '@/utils/helper_functions'
+import { convertGitDescribeToUrl } from '@/utils/helper_functions'
 import updateTime from '@/utils/update_time'
 import * as VCU from '@/utils/version_chooser'
 
@@ -425,7 +423,6 @@ import ThemeTrayMenu from './components/app/ThemeTrayMenu.vue'
 import VehicleBanner from './components/app/VehicleBanner.vue'
 import VehicleRebootRequiredTrayMenu from './components/app/VehicleRebootRequiredTrayMenu.vue'
 import BeaconTrayMenu from './components/beacon/BeaconTrayMenu.vue'
-import CloudTrayMenu from './components/cloud/CloudTrayMenu.vue'
 import EthernetTrayMenu from './components/ethernet/EthernetTrayMenu.vue'
 import EthernetUpdater from './components/ethernet/EthernetUpdater.vue'
 import GpsTrayMenu from './components/health/GpsTrayMenu.vue'
@@ -453,7 +450,6 @@ export default Vue.extend({
     'theme-tray-menu': ThemeTrayMenu,
     'wifi-tray-menu': WifiTrayMenu,
     'ethernet-tray-menu': EthernetTrayMenu,
-    'cloud-tray-menu': CloudTrayMenu,
     'ethernet-updater': EthernetUpdater,
     'health-tray-menu': HealthTrayMenu,
     'gps-tray-menu': GpsTrayMenu,
@@ -591,9 +587,9 @@ export default Vue.extend({
         {
           target: '#tour-center-hook',
           header: {
-            title: t`Welcome to BlueOS!`,
+            title: t`Welcome to FlightOS!`,
           },
-          content: `We are happy to have you navigating with us! BlueOS provides the
+          content: `We are happy to have you navigating with us! FlightOS provides the
           necessary tools to configure your vehicle, check the system status and more.
           Follow this quick tour to get familiar with your brand new onboard system.`,
           params: {
@@ -602,7 +598,7 @@ export default Vue.extend({
         },
         {
           target: '#tour-center-hook',
-          content: 'Connect BlueOS to the internet to enable online functionalities.',
+          content: 'Connect FlightOS to the internet to enable online functionalities.',
           filter_wifi_connected: true,
           params: {
             enableScrolling: false,
@@ -626,7 +622,7 @@ export default Vue.extend({
         },
         {
           target: '#drawer',
-          content: 'This is the main BlueOS menu. Here you can access all the running services and system utilities.',
+          content: 'This is the main FlightOS menu. Here you can access all the running services and system utilities.',
           params: {
             enableScrolling: false,
             placement: 'right',
@@ -712,7 +708,7 @@ export default Vue.extend({
         },
         {
           target: '#settings-menu-button',
-          content: 'With the settings button, you can customize your BlueOS experience.',
+          content: 'With the settings button, you can customize your FlightOS experience.',
           params: {
             enableScrolling: false,
           },
@@ -727,7 +723,7 @@ export default Vue.extend({
         },
         {
           target: '#current-version',
-          content: `You can check the version of BlueOS installed here. This version number is particularly important
+          content: `You can check the version of FlightOS installed here. This version number is particularly important
           when looking for help.`,
           params: {
             enableScrolling: false,
@@ -746,8 +742,8 @@ export default Vue.extend({
         },
         {
           target: '#tour-center-hook',
-          content: `That's it! Now we want you to enjoy your experience with BlueOS! Also, don't forget to get in touch
-          if you need anything else to improve your journey! Happy exploring!`,
+          content: `That's it! Now we want you to enjoy your experience with FlightOS! Also, don't forget to get in
+          touch if you need anything else to improve your journey! Happy exploring!`,
           params: {
             enableScrolling: false,
           },
@@ -765,11 +761,6 @@ export default Vue.extend({
     },
     blueos_logo(): string {
       return customization_store.logoUrl ?? (settings.is_dark_theme ? blueos_white : blueos_blue)
-    },
-    is_cloud_tray_menu_visible(): boolean {
-      // Keep tray menu visible in everything except stable versions
-      const tag = convertGitDescribeToTag(this.git_info)
-      return !tag || !stable.is(tag) || settings.is_dev_mode
     },
   },
 

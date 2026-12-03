@@ -86,7 +86,7 @@
               {{ t`Apply` }}
             </v-btn>
             <v-btn
-              v-tooltip="t`Restore the default BlueOS theme`"
+              v-tooltip="t`Restore the default FlightOS theme`"
               outlined
               small
               class="ml-2"

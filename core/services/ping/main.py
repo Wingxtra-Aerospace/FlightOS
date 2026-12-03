@@ -31,7 +31,7 @@ init_logger(SERVICE_NAME)
 
 app = FastAPI(
     title="Ping Manager API",
-    description="Ping Manager is responsible for managing Ping devices connected to BlueOS.",
+    description="Ping Manager is responsible for managing Ping devices connected to FlightOS.",
     default_response_class=PrettyJSONResponse,
     debug=True,
 )
@@ -103,7 +103,7 @@ async def sensor_manager() -> None:
 async def main() -> None:
     await init_sentry_async(SERVICE_NAME)
 
-    parser = argparse.ArgumentParser(description="Ping Service for Bluerobotics BlueOS")
+    parser = argparse.ArgumentParser(description="Ping Service for FlightOS")
     _ = parser.parse_args()
 
     # Running uvicorn with log disabled so loguru can handle it

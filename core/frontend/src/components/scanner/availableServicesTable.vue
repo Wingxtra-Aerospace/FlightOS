@@ -7,7 +7,7 @@
       elevation="2"
     >
       <!-- eslint-disable-next-line max-len -->
-      {{ t`Shows all available services running on BlueOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request.` }}
+      {{ t`Shows all available services running on FlightOS, including the service port, name, webpage, REST API endpoint, and swagger documentation per version. API endpoint links provide direct manual access to the APIs, and can be used to test how a service responds to a given request.` }}
     </v-alert>
     <v-simple-table class="helper-table">
       <thead>

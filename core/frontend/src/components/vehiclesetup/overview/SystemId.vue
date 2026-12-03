@@ -5,7 +5,7 @@
     </v-card-title>
     <v-card-text>
       <!-- eslint-disable-next-line max-len -->
-      {{ t`Note that it is necessary to restart the BlueOS core container in order for the vehicle ID change to fully take place.` }}
+      {{ t`Note that it is necessary to restart the FlightOS core container in order for the vehicle ID change to fully take place.` }}
     </v-card-text>
     <v-card-text>
       <inline-parameter-editor
@@ -27,7 +27,7 @@
     </v-card-text>
     <v-card-actions class="justify-end">
       <v-btn
-        v-tooltip="t`Restart the BlueOS core container`"
+        v-tooltip="t`Restart the FlightOS core container`"
         :disabled="restarting || saving"
         @click="restartCore"
       >

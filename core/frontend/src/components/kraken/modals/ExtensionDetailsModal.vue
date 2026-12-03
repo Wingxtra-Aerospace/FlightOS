@@ -55,7 +55,7 @@
                 </v-list-item-content>
               </div>
             </template>
-            <span>{{ t`This version is not compatible with current machine running BlueOS` }}</span>
+            <span>{{ t`This version is not compatible with current machine running FlightOS` }}</span>
           </v-tooltip>
         </template>
       </v-select>

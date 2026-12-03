@@ -33,7 +33,7 @@ init_logger(SERVICE_NAME)
 
 app = FastAPI(
     title="Commander API",
-    description="Commander is a BlueOS service responsible to abstract simple commands to the frontend.",
+    description="Commander is a FlightOS service responsible to abstract simple commands to the frontend.",
 )
 app.router.route_class = GenericErrorHandlingRoute
 logger.info("Starting Commander!")
@@ -262,7 +262,7 @@ async def download_system_logs() -> StreamingResponse:
             detail=f"Failed to authenticate with filebrowser: {error}",
         ) from error
 
-    filename = time.strftime("blueos-system-logs-%Y%m%d-%H%M%S.zip", time.gmtime())
+    filename = time.strftime("flightos-system-logs-%Y%m%d-%H%M%S.zip", time.gmtime())
     return StreamingResponse(
         filebrowser.download_folder("system_root/var/logs/blueos"),
         media_type="application/zip",

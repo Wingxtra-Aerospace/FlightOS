@@ -25,13 +25,13 @@ async def get_docker_client() -> AsyncGenerator[VersionChooser, None]:
 
 
 @version_router_v1.get(
-    "/current", summary="Return the current running version of BlueOS", status_code=status.HTTP_200_OK
+    "/current", summary="Return the current running version of FlightOS", status_code=status.HTTP_200_OK
 )
 async def get_version(version_chooser: VersionChooser = Depends(get_docker_client)) -> Any:
     return await version_chooser.get_version()
 
 
-@version_router_v1.post("/current", summary="Sets the current version of BlueOS to a new tag")
+@version_router_v1.post("/current", summary="Sets the current version of FlightOS to a new tag")
 async def set_version(
     request: DockerImageIdentifier, version_chooser: VersionChooser = Depends(get_docker_client)
 ) -> Any:
@@ -45,14 +45,14 @@ async def pull_version(
     return await version_chooser.pull_version(request.repository, request.tag)
 
 
-@version_router_v1.post("/commit", summary="Commit the running BlueOS container as a new local version")
+@version_router_v1.post("/commit", summary="Commit the running FlightOS container as a new local version")
 async def commit_version(
     request: DockerImageIdentifier, version_chooser: VersionChooser = Depends(get_docker_client)
 ) -> Any:
     return await version_chooser.commit_version(request.repository, request.tag)
 
 
-@version_router_v1.delete("/delete", summary="Delete the selected version of BlueOS")
+@version_router_v1.delete("/delete", summary="Delete the selected version of FlightOS")
 async def delete_version(
     request: DockerImageIdentifier, version_chooser: VersionChooser = Depends(get_docker_client)
 ) -> Any:

@@ -18,7 +18,7 @@
       rel="noopener noreferrer"
       @click="() => {}"
     >
-      {{ t`Go to BlueOS Cloud` }}
+      {{ t`Go to FlightOS Cloud` }}
     </v-btn>
     <v-container
       class="d-flex align-center py-0 my-0"
