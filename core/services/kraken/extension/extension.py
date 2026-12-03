@@ -258,7 +258,8 @@ class Extension:
         # Podman concatenates `tag` onto `fromImage`, so sending a tagged reference
         # plus a tag asks it for `repo:tag:tag`. One reference parses the same in both.
         reference = f"{self.source.docker}:{self.tag}" + (f"@{self.digest}" if self.digest else "")
-        async with DockerCtx() as client:
+        # The default aiohttp session gives up after 5 minutes, too short for large images on vehicle links
+        async with DockerCtx(timeout=0) as client:
             async for line in client.images.pull(reference, auth=docker_auth, stream=True):
                 # TODO - Plug Error detection from docker image here
                 yield json.dumps(line).encode("utf-8")
@@ -352,7 +353,8 @@ class Extension:
         self._set_container_config_default_env_variables(config)
 
         try:
-            async with DockerCtx() as client:
+            # No timeout, the pull below can take longer than the default 5 minutes
+            async with DockerCtx(timeout=0) as client:
                 # Checks if image exists locally, if not tries to pull it
                 try:
                     image = await client.images.inspect(img_name)

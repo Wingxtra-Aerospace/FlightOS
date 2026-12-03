@@ -89,6 +89,15 @@ async def test_digest_pull_is_tagged_for_the_settings_entry() -> None:
     )
 
 
+async def test_pull_has_no_timeout() -> None:
+    """aiohttp's default 5 minute total timeout aborts large pulls on slow vehicle links."""
+    context, _client = pull_client()
+    with mock.patch("extension.extension.DockerCtx", return_value=context) as docker_ctx:
+        await drain(Extension(make_source()))
+
+    docker_ctx.assert_called_once_with(timeout=0)
+
+
 async def test_tagged_pull_is_not_tagged_again() -> None:
     context, client = pull_client()
     with mock.patch("extension.extension.DockerCtx", return_value=context):
