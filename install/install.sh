@@ -191,6 +191,13 @@ cat <<'EOF' > /etc/docker/daemon.json
 }
 EOF
 
+# dockerd only reads daemon.json on start: without a restart, a docker installed just above pulls the images and
+# creates the bootstrap container in the containerd store, and they are gone after the reboot.
+if [ $RUNNING_IN_CI -ne 1 ]
+then
+    systemctl restart docker
+fi
+
 if [ $RUNNING_IN_CI -eq 1 ]
 then
 
@@ -290,6 +297,16 @@ curl -fsSL $ROOT/install/kraken/set_default_extensions.sh | bash
 # Use current release version for factory fallback
 docker image tag $BLUEOS_CORE $BLUEOS_FACTORY
 
+# Core runs host commands over ssh as this user. It is pi on our images, but Raspberry Pi Imager makes
+# images with a custom user, which is the one that called sudo or the first regular user (uid 1000).
+HOST_USER=${SSH_USER:-${SUDO_USER:-}}
+if [ -z "$HOST_USER" ] || [ "$HOST_USER" == "root" ]; then
+    HOST_USER=$(id -nu 1000 2>/dev/null || echo pi)
+fi
+HOST_UID=$(id -u "$HOST_USER" 2>/dev/null || echo 1000)
+HOST_GID=$(id -g "$HOST_USER" 2>/dev/null || echo 1000)
+echo "Host user for BlueOS: $HOST_USER ($HOST_UID:$HOST_GID)"
+
 # Create blueos-bootstrap container
 docker create \
     -t \
@@ -300,11 +317,15 @@ docker create \
     -v /var/run/docker.sock:/var/run/docker.sock \
     -v /var/logs/blueos:/var/logs/blueos \
     -e BLUEOS_CONFIG_PATH=$HOME/.config/blueos \
+    -e SSH_USER=$HOST_USER \
+    -e USER_UID=$HOST_UID \
+    -e USER_GID=$HOST_GID \
     $BLUEOS_BOOTSTRAP
 
 # Ensure docker can run without sudo
 groupadd docker || true
 usermod -aG docker pi || true
+usermod -aG docker "$HOST_USER" || true
 
 # Create service to start blueos-bootstrap container on boot
 curl -fsSL "$ROOT/install/configs/blueos.service" -o /etc/systemd/system/blueos.service

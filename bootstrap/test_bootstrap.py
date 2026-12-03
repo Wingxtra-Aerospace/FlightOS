@@ -197,6 +197,22 @@ class BootstrapperTests(TestCase):  # type: ignore
         assert bootstrapper.is_running("core")
 
     @pytest.mark.timeout(10)
+    def test_forward_host_user(self) -> None:
+        self.fs.create_file(Bootstrapper.DOCKER_CONFIG_FILE_PATH, contents=SAMPLE_JSON)
+        with patch.dict("os.environ", {"SSH_USER": "wingxtra", "USER_UID": "1001"}):
+            core = Bootstrapper.read_config_file()["core"]
+        assert core["binds"]["/home/wingxtra/.ssh"] == {"bind": "/home/wingxtra/.ssh", "mode": "rw"}
+        assert core["environment"] == ["SSH_USER=wingxtra", "USER_UID=1001"]
+
+        config = json.loads(SAMPLE_JSON)
+        config["core"]["environment"] = ["SSH_USER=pi"]
+        self.fs.remove_object(str(Bootstrapper.DOCKER_CONFIG_FILE_PATH))
+        self.fs.create_file(Bootstrapper.DOCKER_CONFIG_FILE_PATH, contents=json.dumps(config))
+        with patch.dict("os.environ", {"SSH_USER": "wingxtra"}):
+            core = Bootstrapper.read_config_file()["core"]
+        assert core["environment"] == ["SSH_USER=pi"]
+
+    @pytest.mark.timeout(10)
     def test_is_running(self) -> None:
         fake_client = FakeClient()
         bootstrapper = Bootstrapper(fake_client, FakeLowLevelAPI())

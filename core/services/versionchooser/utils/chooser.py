@@ -249,7 +249,14 @@ class VersionChooser:
         except Exception as error:
             logger.critical(f"Warning: {type(error)}: {error}")
 
+        # The installer passes the host user to bootstrap, it must survive the update
+        host_user_environment: List[str] = []
         if bootstrap:
+            host_user_environment = [
+                variable
+                for variable in bootstrap["Config"].get("Env") or []
+                if variable.split("=", 1)[0] in ["SSH_USER", "USER_UID", "USER_GID"]
+            ]
             logger.info(f"Setting current {await self.get_bootstrap_version()} as {backup_name}")
             await bootstrap.rename(backup_name)
             logger.info(f"Stop {self.bootstrap_name}")
@@ -273,7 +280,7 @@ class VersionChooser:
                     "Config": {"max-size": "30m", "max-file": "3"},
                 },
             },
-            "Env": [f"BLUEOS_CONFIG_PATH={HOME}/.config/blueos"],
+            "Env": [f"BLUEOS_CONFIG_PATH={HOME}/.config/blueos", *host_user_environment],
         }
 
         container = await self.client.containers.create(bootstrap_config, name=self.bootstrap_name)  # type: ignore

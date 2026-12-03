@@ -22,6 +22,7 @@ class Bootstrapper:
     CORE_CONTAINER_NAME = "blueos-core"
     BOOTSTRAP_CONTAINER_NAME = "blueos-bootstrap"
     SETTINGS_NAME_CORE = "core"
+    HOST_USER_VARIABLES = ["SSH_USER", "USER_UID", "USER_GID"]
     core_last_response_time = time.monotonic()
 
     def __init__(self, client: docker.DockerClient, low_level_api: Optional[docker.APIClient] = None) -> None:
@@ -80,7 +81,27 @@ class Bootstrapper:
             "bind": str(Bootstrapper.DOCKER_CONFIG_PATH),
             "mode": "rw",
         }
+        Bootstrapper.forward_host_user(config[Bootstrapper.SETTINGS_NAME_CORE])
         return config
+
+    @staticmethod
+    def forward_host_user(core: Dict[str, Any]) -> None:
+        # Core runs host commands over ssh as SSH_USER, which defaults to pi. Images made with another user
+        # (e.g. by Raspberry Pi Imager) get it from the installer, and core needs that user's .ssh to authorize itself.
+        ssh_user = os.environ.get("SSH_USER")
+        if not ssh_user:
+            return
+        ssh_path = f"/home/{ssh_user}/.ssh"
+        core["binds"].setdefault(ssh_path, {"bind": ssh_path, "mode": "rw"})
+        environment = core.setdefault("environment", [])
+        for name in Bootstrapper.HOST_USER_VARIABLES:
+            value = os.environ.get(name)
+            if value is None:
+                continue
+            if isinstance(environment, dict):
+                environment.setdefault(name, value)
+            elif not any(variable.split("=", 1)[0] == name for variable in environment):
+                environment.append(f"{name}={value}")
 
     def bootstrap_version(self) -> str:
         try:
