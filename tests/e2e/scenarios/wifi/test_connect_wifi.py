@@ -22,7 +22,7 @@ def test_connect_wifi(access_point: WifiNetwork, blueos: BlueOS) -> None:
     wait_until(leased_by_the_router, 60, errors=(AssertionError,), description="a lease from the router over wifi")
 
 
-def test_blueos_wifi_local_resolves_on_the_wifi_network(
+def test_flightos_wifi_local_resolves_on_the_wifi_network(
     access_point: WifiNetwork, blueos: BlueOS, client_pc: ClientPc
 ) -> None:
     blueos.wifi.connect(access_point.ssid, access_point.passphrase)
@@ -37,9 +37,9 @@ def test_blueos_wifi_local_resolves_on_the_wifi_network(
     with client_pc.connected():
 
         def resolved() -> None:
-            assert client_pc.resolve_mdns("blueos-wifi.local") == address
+            assert client_pc.resolve_mdns("flightos-wifi.local") == address
 
-        wait_until(resolved, 30, errors=(AssertionError,), description="blueos-wifi.local resolving")
+        wait_until(resolved, 30, errors=(AssertionError,), description="flightos-wifi.local resolving")
 
 
 def test_connect_wifi_rejects_a_wrong_passphrase(access_point: WifiNetwork, blueos: BlueOS) -> None:
