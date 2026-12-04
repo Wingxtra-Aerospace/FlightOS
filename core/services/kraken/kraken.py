@@ -34,7 +34,7 @@ class Kraken:
         maximum_delay = 600
         minimum_delay = 10
         required_delay = (
-            max(minimum_delay * (attempts != 0) + 2**attempts, maximum_delay) if attempts < 8 else maximum_delay
+            min(minimum_delay * (attempts != 0) + 2**attempts, maximum_delay) if attempts < 8 else maximum_delay
         )
 
         now = int(time.monotonic())
