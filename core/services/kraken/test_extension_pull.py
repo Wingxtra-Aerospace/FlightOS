@@ -116,7 +116,7 @@ class InstallSteps:
         if self.running is not None:
             self.running.disable = mock.AsyncMock(side_effect=lambda: self.steps.append("stop running version"))
         self.pull_fails = pull_fails
-        self.patches = [
+        self.patches: List[Any] = [
             mock.patch.object(extension, "_running_extension", mock.AsyncMock(return_value=self.running)),
             mock.patch.object(extension, "_pull_docker_image", self.pull),
             mock.patch.object(extension, "_image_is_available_locally", mock.AsyncMock(return_value=False)),
