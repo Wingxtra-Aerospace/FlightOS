@@ -211,15 +211,18 @@ class Extension:
         finally:
             cls.unlock(container_name)
 
-    async def _disable_running_extension(self) -> Optional["Extension"]:
-        """Disable any currently running extension with the same identifier."""
+    async def _running_extension(self) -> Optional["Extension"]:
         try:
-            running_ext = await self.from_running(self.identifier)
-            if running_ext:
-                await running_ext.disable()
-            return running_ext
+            return await self.from_running(self.identifier)
         except (ExtensionNotRunning, ExtensionNotFound):
             return None
+
+    async def _disable_running_extension(self) -> Optional["Extension"]:
+        """Disable any currently running extension with the same identifier."""
+        running_ext = await self._running_extension()
+        if running_ext:
+            await running_ext.disable()
+        return running_ext
 
     def _create_extension_settings(self) -> ExtensionSettings:
         """Create and save extension settings."""
@@ -232,7 +235,7 @@ class Extension:
             enabled=True,
             user_permissions=self.source.user_permissions,
         )
-        # Save in settings first, if the image fails to install it will try to fetch after in main kraken check loop
+        # If the image failed to install, the main kraken check loop keeps trying to fetch it from these settings
         self._save_settings(new_extension)
         return new_extension
 
@@ -277,10 +280,9 @@ class Extension:
     async def install(self, clear_remaining_tags: bool = True, atomic: bool = False) -> AsyncGenerator[bytes, None]:
         logger.info(f"Installing extension {self.identifier}:{self.tag}")
 
-        # First we should make sure no other tag is running
-        running_ext = await self._disable_running_extension()
-
-        self._create_extension_settings()
+        # Pull while the running version keeps working: stopping it first cuts a vehicle off from extensions like
+        # a VPN for the whole download, and for good if the download fails
+        running_ext = await self._running_extension()
         try:
             self.lock(self.unique_entry)
 
@@ -288,26 +290,20 @@ class Extension:
             async for line in self._pull_docker_image(docker_auth):
                 yield line
         except Exception as error:
-            # In case of some external installs kraken shouldn't try to install it again so we remove from settings
-            if atomic:
-                should_raise = False
-                if await self._image_is_available_locally():
-                    logger.info(f"Pull failed but image {self.identifier}:{self.tag} is already available locally")
-                else:
-                    if not running_ext or self.unique_entry != running_ext.unique_entry:
-                        should_raise = True
-                        await self.uninstall()
-                    if running_ext:
-                        await running_ext.enable()
-
-                if should_raise:
-                    raise ExtensionPullFailed(f"Failed to pull extension {self.identifier}:{self.tag}") from error
-                # Reached only if the extensions are the same, the change is in permissions, not installation failure.
-                return
+            if await self._image_is_available_locally():
+                logger.info(f"Pull failed but image {self.identifier}:{self.tag} is already available locally")
+            elif atomic or running_ext:
+                raise ExtensionPullFailed(f"Failed to pull extension {self.identifier}:{self.tag}") from error
+            else:
+                # Saved in settings below, so the main kraken loop keeps trying to fetch it
+                logger.warning(f"Failed to pull extension {self.identifier}:{self.tag}, will retry: {error}")
         finally:
             self.unlock(self.unique_entry)
             self.reset_start_attempt(self.unique_entry)
 
+        # Only now make sure no other tag is running
+        await self._disable_running_extension()
+        self._create_extension_settings()
         logger.info(f"Extension {self.identifier}:{self.tag} installed")
         # Uninstall all other tags in case user wants to clear them
         if clear_remaining_tags:
