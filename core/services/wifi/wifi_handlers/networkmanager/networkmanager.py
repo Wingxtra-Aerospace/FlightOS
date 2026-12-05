@@ -619,7 +619,7 @@ class NetworkManagerWifi(AbstractWifiManager):
         raise NotImplementedError
 
     def is_smart_hotspot_enabled(self) -> bool:
-        return self._settings_manager.settings.smart_hotspot_enabled is True
+        return self._settings_manager.settings.smart_hotspot_enabled is not False
 
     async def remove_network(self, _network_id: str) -> None:
         networks = await self.get_saved_wifi_network()
@@ -630,20 +630,26 @@ class NetworkManagerWifi(AbstractWifiManager):
 
     async def hotspot_watchdog(self) -> None:
         """
-        This takes care of the smart-hotspot feature. It will enable the hotspot if we stay disconnected for longer than 30 seconds
+        A hotspot the user turned on runs from boot. Otherwise the smart hotspot is a fallback: it starts after
+        30 seconds without a network and stops once reconnected, since on single-radio adapters such as the
+        Pi's it degrades the station link.
         """
-        if self._settings_manager.settings.hotspot_enabled in [True, None]:
+        if self._settings_manager.settings.hotspot_enabled:
             await asyncio.sleep(5)
             await self.enable_hotspot()
         while True:
             await asyncio.sleep(30)
-            if not self._settings_manager.settings.smart_hotspot_enabled:
-                continue
+            await self._update_fallback_hotspot()
 
-            state = await self.status()
-            if state.state == "connected":
-                continue
-
-            if not await self.hotspot_is_running():
-                logger.info("No network connection detected, enabling hotspot")
-                await self.enable_hotspot()
+    async def _update_fallback_hotspot(self) -> None:
+        settings = self._settings_manager.settings
+        if settings.hotspot_enabled or settings.smart_hotspot_enabled is False:
+            return
+        connected = (await self.status()).state == "connected"
+        running = await self.hotspot_is_running()
+        if not connected and not running:
+            logger.info("No network connection detected, enabling fallback hotspot")
+            await self.enable_hotspot(save_settings=False)
+        elif connected and running:
+            logger.info("Network connection restored, stopping fallback hotspot")
+            await self.disable_hotspot(save_settings=False)

@@ -97,7 +97,7 @@ class AbstractWifiManager:
 
     @abc.abstractmethod
     def is_smart_hotspot_enabled(self) -> bool:
-        return self._settings_manager.settings.smart_hotspot_enabled is True
+        return self._settings_manager.settings.smart_hotspot_enabled is not False
 
     @abc.abstractmethod
     async def start(self) -> None:
