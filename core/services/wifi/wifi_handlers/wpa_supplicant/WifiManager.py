@@ -113,7 +113,8 @@ class WifiManager(AbstractWifiManager):
             )
             if ssid is not None and password is not None:
                 await self.set_hotspot_credentials(WifiCredentials(ssid=ssid, password=password))
-            if self.hotspot.supports_hotspot and self._settings_manager.settings.hotspot_enabled in [True, None]:
+            # A hotspot never configured is only a fallback for when no network is reachable.
+            if self.hotspot.supports_hotspot and self._settings_manager.settings.hotspot_enabled is True:
                 time.sleep(5)
                 await self.enable_hotspot()
         except Exception:
@@ -446,6 +447,9 @@ class WifiManager(AbstractWifiManager):
                 networks_reenabled = False
                 was_connected = True
                 logger.debug("Regained connection.")
+                if not self._settings_manager.settings.hotspot_enabled and self.hotspot.is_running():
+                    logger.info("Network connection restored, stopping fallback hotspot")
+                    await self.disable_hotspot(save_settings=False)
             else:
                 self.connection_status = ConnectionStatus.STILL_CONNECTED
 
@@ -457,7 +461,7 @@ class WifiManager(AbstractWifiManager):
                 try:
                     if self._settings_manager.settings.smart_hotspot_enabled in [None, True]:
                         logger.debug("Starting smart-hotspot.")
-                        await self.enable_hotspot()
+                        await self.enable_hotspot(save_settings=False)
                 except Exception:
                     logger.exception("Could not start smart-hotspot.")
                 networks_reenabled = True
@@ -525,7 +529,7 @@ class WifiManager(AbstractWifiManager):
         self._settings_manager.save()
 
     def is_smart_hotspot_enabled(self) -> bool:
-        return self._settings_manager.settings.smart_hotspot_enabled is True
+        return self._settings_manager.settings.smart_hotspot_enabled is not False
 
     def add_arguments(self, parser: ArgumentParser) -> None:
         """
