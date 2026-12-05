@@ -10,6 +10,8 @@ concurrency:
 
 jobs:
   check-ai-authorship:
+    # Blue Robotics' contribution policy for their repository; forks such as FlightOS set their own.
+    if: github.repository == 'bluerobotics/BlueOS'
     runs-on: ubuntu-latest
     permissions:
       contents: read
