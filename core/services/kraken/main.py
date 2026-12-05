@@ -42,6 +42,7 @@ async def main() -> None:
     asyncio.create_task(kraken.start_cleaner_task())
     asyncio.create_task(kraken.start_starter_task())
     asyncio.create_task(kraken.start_extension_logs_task())
+    asyncio.create_task(kraken.start_extension_dns_task())
     asyncio.create_task(jobs.start())
 
     await server.serve()

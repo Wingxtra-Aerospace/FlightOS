@@ -1105,6 +1105,7 @@ dependencies = [
     { name = "loguru" },
     { name = "psutil" },
     { name = "pydantic" },
+    { name = "sdbus-networkmanager" },
     { name = "semver" },
     { name = "uvicorn" },
 ]
@@ -1120,6 +1121,7 @@ requires-dist = [
     { name = "loguru", specifier = "==0.7.3" },
     { name = "psutil", specifier = "==7.1.3" },
     { name = "pydantic", specifier = "==2.12.5" },
+    { name = "sdbus-networkmanager", specifier = "==2.0.0" },
     { name = "semver", specifier = "==3.0.4" },
     { name = "uvicorn", specifier = "==0.38.0" },
 ]

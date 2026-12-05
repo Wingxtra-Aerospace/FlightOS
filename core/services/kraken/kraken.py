@@ -9,6 +9,7 @@ from config import DEFAULT_EXTENSIONS, SERVICE_NAME
 from extension.exceptions import IncompatibleExtension
 from extension.extension import Extension
 from extension.models import ExtensionSource
+from extension_dns import ExtensionDnsSync
 from extension_logs import ExtensionLogPublisher
 from harbor import ContainerManager
 from jobs import JobsManager
@@ -26,6 +27,7 @@ class Kraken:
         self.is_running = True
         self.manifest = ManifestManager.instance()
         self.extension_log_publisher = ExtensionLogPublisher()
+        self.extension_dns = ExtensionDnsSync()
 
     def _extension_start_try_valid(self, extension: ExtensionSettings) -> bool:
         unique_entry = f"{extension.identifier}{extension.tag}"
@@ -187,6 +189,14 @@ class Kraken:
             except Exception as error:
                 logger.debug(f"Failed to sync extension log streams: {error}")
             await asyncio.sleep(2)
+
+    async def start_extension_dns_task(self) -> None:
+        while self.is_running:
+            try:
+                await self.extension_dns.sync()
+            except Exception as error:
+                logger.warning(f"Failed to sync extension DNS: {error}")
+            await asyncio.sleep(5)
 
     async def stop(self) -> None:
         self.is_running = False
