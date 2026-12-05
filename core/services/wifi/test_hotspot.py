@@ -2,7 +2,7 @@ import asyncio
 import sys
 from ipaddress import IPv4Address
 from pathlib import Path
-from typing import Any, List
+from typing import Any, List, Tuple
 from unittest.mock import AsyncMock, MagicMock, patch
 
 _WIFI_DIR = str(Path(__file__).resolve().parent)
@@ -130,58 +130,54 @@ async def test_enable_hotspot_skips_start_when_already_running() -> None:
     hotspot.start.assert_not_called()
 
 
-def _nm_manager(hotspot_enabled: Any, smart: Any, state: str, running: bool) -> NetworkManagerWifi:
+def _nm_manager(
+    hotspot_enabled: Any, smart: Any, state: str, running: bool
+) -> Tuple[NetworkManagerWifi, AsyncMock, AsyncMock]:
     manager = NetworkManagerWifi.__new__(NetworkManagerWifi)
     manager._settings_manager = MagicMock()
     manager._settings_manager.settings.hotspot_enabled = hotspot_enabled
     manager._settings_manager.settings.smart_hotspot_enabled = smart
+    enable, disable = AsyncMock(return_value=True), AsyncMock()
     manager.status = AsyncMock(return_value=MagicMock(state=state))  # type: ignore[method-assign]
     manager.hotspot_is_running = AsyncMock(return_value=running)  # type: ignore[method-assign]
-    manager.enable_hotspot = AsyncMock(return_value=True)  # type: ignore[method-assign]
-    manager.disable_hotspot = AsyncMock()  # type: ignore[method-assign]
-    return manager
+    manager.enable_hotspot = enable  # type: ignore[method-assign]
+    manager.disable_hotspot = disable  # type: ignore[method-assign]
+    return manager, enable, disable
 
 
 @pytest.mark.asyncio
 async def test_unconfigured_hotspot_starts_only_without_a_network_and_is_not_saved() -> None:
-    connected = _nm_manager(None, None, "connected", running=False)
+    connected, enable, _ = _nm_manager(None, None, "connected", running=False)
     await connected._update_fallback_hotspot()
-    connected.enable_hotspot.assert_not_called()
+    enable.assert_not_called()
 
-    offline = _nm_manager(None, None, "disconnected", running=False)
+    offline, enable, _ = _nm_manager(None, None, "disconnected", running=False)
     await offline._update_fallback_hotspot()
-    offline.enable_hotspot.assert_awaited_once_with(save_settings=False)
+    enable.assert_awaited_once_with(save_settings=False)
 
 
 @pytest.mark.asyncio
 async def test_fallback_hotspot_stops_once_the_network_returns() -> None:
-    manager = _nm_manager(False, None, "connected", running=True)
+    manager, _, disable = _nm_manager(False, None, "connected", running=True)
     await manager._update_fallback_hotspot()
-    manager.disable_hotspot.assert_awaited_once_with(save_settings=False)
+    disable.assert_awaited_once_with(save_settings=False)
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("hotspot_enabled, smart", [(True, None), (None, False)])
 async def test_user_choice_overrides_the_fallback(hotspot_enabled: Any, smart: Any) -> None:
-    manager = _nm_manager(
-        hotspot_enabled,
-        smart,
-        "disconnected" if smart is False else "connected",
-        running=True,
-    )
+    state = "disconnected" if smart is False else "connected"
+    manager, enable, disable = _nm_manager(hotspot_enabled, smart, state, running=True)
     await manager._update_fallback_hotspot()
-    manager.enable_hotspot.assert_not_called()
-    manager.disable_hotspot.assert_not_called()
+    enable.assert_not_called()
+    disable.assert_not_called()
 
 
 @pytest.mark.asyncio
 async def test_unconfigured_hotspot_is_not_started_at_boot() -> None:
-    manager = _nm_manager(None, None, "connected", running=False)
+    manager, enable, _ = _nm_manager(None, None, "connected", running=False)
     manager._update_fallback_hotspot = AsyncMock(side_effect=asyncio.CancelledError)  # type: ignore[method-assign]
-    with patch(
-        "wifi_handlers.networkmanager.networkmanager.asyncio.sleep",
-        new_callable=AsyncMock,
-    ):
+    with patch("wifi_handlers.networkmanager.networkmanager.asyncio.sleep", new_callable=AsyncMock):
         with pytest.raises(asyncio.CancelledError):
             await manager.hotspot_watchdog()
-    manager.enable_hotspot.assert_not_called()
+    enable.assert_not_called()
